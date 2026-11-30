@@ -48,18 +48,19 @@ READMEs answer questions your audience will have. Different audiences need diffe
 3. Flag outdated sections
 4. Update "Last reviewed" date if present
 
-### Step 3: Sync GitHub Repository "About" Description
+### Step 3: Summarize & Populate GitHub Repository "About" Section
 
-When running this skill during or after repository creation (or when updating a GitHub-hosted repository's README):
-1. Check if the repository has a GitHub remote and inspect its current **About → Description** field:
+When running this skill during or after repository creation (or when creating/updating a GitHub-hosted repository's README):
+1. Check if the repository has a GitHub remote and inspect its current **About** metadata (`description` and `repositoryTopics`):
    ```bash
-   gh repo view --json description --jq '.description'
+   gh repo view --json description,repositoryTopics --jq '{description, topics: (.repositoryTopics // [] | map(.name))}'
    ```
-2. **If the Description is empty**, summarize the project into a concise, plain-text 1-sentence summary (no Markdown links, badges, or emojis; under ~160–200 characters) and populate it:
+2. **If `description` is empty**, write a crisp, plain-text 1-sentence summary of the project (what it does and who/what it is for; no Markdown links, badges, or emojis; under ~160–200 characters) and populate the GitHub **About → Description** field:
    ```bash
    gh repo edit --description "<brief 1-sentence summary of the project>"
    ```
-3. **If a Description already exists**, preserve it unless the user explicitly asks to update it.
+3. **If `repositoryTopics` is empty**, optionally add 3–6 relevant lowercase hyphenated topics (`gh repo edit --add-topic <topic1>,<topic2>,...`) to improve discoverability.
+4. **If `description` already exists**, preserve it unless the user explicitly asks to overwrite or refine it.
 
 ### Step 4: Always Ask
 
