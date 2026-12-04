@@ -22,6 +22,7 @@ This directory contains the Architecture Decision Records (ADRs) for the project
 | [0014](0014-independent-repository-for-skills-backup.md) | Independent Repository for Skills Backup | Accepted | 2026-09-07 |
 | [0015](0015-powershell-pro-skill-and-harness-interop.md) | Addition of powershell-pro Shell Skill and Harness Interop | Accepted | 2026-10-11 |
 | [0016](0016-fork-guardrail-and-preflight-memory-protocol.md) | Fork Guardrail and Pre-Flight Memory Retrieval Protocol | Accepted | 2026-10-12 |
+| [0017](0017-trusted-oss-ci-pip-mtls-client-cert-and-secret-fallback.md) | Export `PIP_CLIENT_CERT` mTLS Bundle and Secret Fallback Guard in `trusted-oss-github-setup` CI Template | Accepted | 2026-12-04 |
 
 ## Lifecycle
 - **Proposed**: The decision is being discussed.

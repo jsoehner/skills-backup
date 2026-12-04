@@ -8,8 +8,8 @@ steps:
       OSS_MTLS_CLIENT_KEY: ${{ secrets.OSS_MTLS_CLIENT_KEY }}
     run: |
       CACHE_URL="${TRUSTED_OSS_CACHE_URL%/}"
-      if [[ -z "$CACHE_URL" ]]; then
-        echo "[INFO] TRUSTED_OSS_CACHE_URL is unset; using public upstream OSS repositories."
+      if [[ -z "$CACHE_URL" || -z "$OSS_MTLS_CLIENT_CERT" || -z "$OSS_MTLS_CLIENT_KEY" ]]; then
+        echo "[INFO] TRUSTED_OSS_CACHE_URL or mTLS credentials unavailable (e.g., fork or Dependabot PR); using public upstream OSS repositories."
         exit 0
       fi
       mkdir -p ~/.m2 ~/.oss-tls
@@ -25,9 +25,12 @@ steps:
       fi
       openssl pkcs12 -export -in ~/.oss-tls/client.crt -inkey ~/.oss-tls/client.key \
         -out ~/.oss-tls/client.p12 -passout pass:changeit
+      cat ~/.oss-tls/client.crt ~/.oss-tls/client.key > ~/.oss-tls/client.pem
+      chmod 0600 ~/.oss-tls/client.pem
       echo "MAVEN_OPTS=-Djavax.net.ssl.keyStore=$HOME/.oss-tls/client.p12 -Djavax.net.ssl.keyStoreType=PKCS12 -Djavax.net.ssl.keyStorePassword=changeit" >> "$GITHUB_ENV"
       echo "GRADLE_OPTS=-Djavax.net.ssl.keyStore=$HOME/.oss-tls/client.p12 -Djavax.net.ssl.keyStoreType=PKCS12 -Djavax.net.ssl.keyStorePassword=changeit" >> "$GITHUB_ENV"
       echo "PIP_INDEX_URL=${CACHE_URL}/pypi/${TRUSTED_OSS_MODE}/simple" >> "$GITHUB_ENV"
+      echo "PIP_CLIENT_CERT=$HOME/.oss-tls/client.pem" >> "$GITHUB_ENV"
       echo "UV_INDEX_URL=${CACHE_URL}/pypi/${TRUSTED_OSS_MODE}/simple" >> "$GITHUB_ENV"
       cat > ~/.m2/settings.xml <<EOF
       <settings xmlns="http://maven.apache.org/SETTINGS/1.2.0">
