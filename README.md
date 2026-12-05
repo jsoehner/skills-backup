@@ -390,7 +390,7 @@ flowchart TD
 
 ## 📚 Skill Catalog & Navigation
 
-This repository manages **494** modular AI skills across 12 primary domains.
+This repository manages **495** modular AI skills across 12 primary domains.
 
 ### Overview
 
@@ -408,7 +408,7 @@ This repository manages **494** modular AI skills across 12 primary domains.
 | [📈 Business, Finance & Strategy](#-business-finance) | **1** | [Full Doc ↗](categories/business_finance.md) |
 | [🛠️ Development, Debugging & QA Workflows](#-development-testing) | **25** | [Full Doc ↗](categories/development_testing.md) |
 | [💬 Productivity, Research & Communication](#-productivity-comms) | **17** | [Full Doc ↗](categories/productivity_comms.md) |
-| [📦 Other User Skills](#-other-user-skills) | **18** | [Full Doc ↗](categories/other_user.md) |
+| [📦 Other User Skills](#-other-user-skills) | **19** | [Full Doc ↗](categories/other_user.md) |
 
 ---
 
@@ -473,7 +473,7 @@ This repository manages **494** modular AI skills across 12 primary domains.
 [`content-research-writer`](content-research-writer/SKILL.md) • [`daily-meeting-update`](daily-meeting-update/SKILL.md) • [`difficult-workplace-conversations`](difficult-workplace-conversations/SKILL.md) • [`domain-name-brainstormer`](domain-name-brainstormer/SKILL.md) • [`feedback-mastery`](feedback-mastery/SKILL.md) • [`file-organizer`](file-organizer/SKILL.md) • [`humanizer`](humanizer/SKILL.md) • [`internal-comms`](internal-comms/SKILL.md) • [`lead-research-assistant`](lead-research-assistant/SKILL.md) • [`lesson-learned`](lesson-learned/SKILL.md) • [`meeting-insights-analyzer`](meeting-insights-analyzer/SKILL.md) • [`naming-analyzer`](naming-analyzer/SKILL.md) • [`professional-communication`](professional-communication/SKILL.md) • [`raffle-winner-picker`](raffle-winner-picker/SKILL.md) • [`researcher`](researcher/SKILL.md) • [`session-handoff`](session-handoff/SKILL.md) • [`writing-clearly-and-concisely`](writing-clearly-and-concisely/SKILL.md)
 
 ### 📦 Other User Skills
-📁 *Full Documentation: [Other User Skills Document](categories/other_user.md) (18 skills)*
+📁 *Full Documentation: [Other User Skills Document](categories/other_user.md) (19 skills)*
 
-[`advisor`](advisor/SKILL.md) • [`codex`](codex/SKILL.md) • [`command-creator`](command-creator/SKILL.md) • [`competitive-ads-extractor`](competitive-ads-extractor/SKILL.md) • [`crafting-effective-readmes`](crafting-effective-readmes/SKILL.md) • [`delegate`](delegate/SKILL.md) • [`jira`](jira/SKILL.md) • [`mermaid-diagrams`](mermaid-diagrams/SKILL.md) • [`multimedia-production-orchestrator`](multimedia-production-orchestrator/SKILL.md) • [`nano-banana-pro`](nano-banana-pro/SKILL.md) • [`oracle`](oracle/SKILL.md) • [`parallax-landing-page`](parallax-landing-page/SKILL.md) • [`perplexity`](perplexity/SKILL.md) • [`planner`](planner/SKILL.md) • [`plugin-forge`](plugin-forge/SKILL.md) • [`scout`](scout/SKILL.md) • [`ship-learn-next`](ship-learn-next/SKILL.md) • [`worker`](worker/SKILL.md)
+[`advisor`](advisor/SKILL.md) • [`codex`](codex/SKILL.md) • [`command-creator`](command-creator/SKILL.md) • [`competitive-ads-extractor`](competitive-ads-extractor/SKILL.md) • [`crafting-effective-readmes`](crafting-effective-readmes/SKILL.md) • [`delegate`](delegate/SKILL.md) • [`jira`](jira/SKILL.md) • [`jsi-depend-manager`](jsi-depend-manager/SKILL.md) • [`mermaid-diagrams`](mermaid-diagrams/SKILL.md) • [`multimedia-production-orchestrator`](multimedia-production-orchestrator/SKILL.md) • [`nano-banana-pro`](nano-banana-pro/SKILL.md) • [`oracle`](oracle/SKILL.md) • [`parallax-landing-page`](parallax-landing-page/SKILL.md) • [`perplexity`](perplexity/SKILL.md) • [`planner`](planner/SKILL.md) • [`plugin-forge`](plugin-forge/SKILL.md) • [`scout`](scout/SKILL.md) • [`ship-learn-next`](ship-learn-next/SKILL.md) • [`worker`](worker/SKILL.md)
 
