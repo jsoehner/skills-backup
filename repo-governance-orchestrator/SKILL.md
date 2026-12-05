@@ -1,10 +1,10 @@
 ---
 name: repo-governance-orchestrator
 group: software_architecture
-description: "Master sequential pipeline orchestrator for repository governance: Developer Experience (CONTRIBUTING, PR templates), Conventional Commits, multi-layer security scanning (Semgrep, Gitleaks, Trivy), dual-engine SBOM/CBOM supply chain & cryptographic governance, automated CI verification test harness, Post-Quantum Cryptography (PQC) readiness scoring, and Node 24 SHA commit pinning."
-version: 2
+description: "Master sequential pipeline orchestrator for repository governance: Developer Experience (CONTRIBUTING, PR templates, GitHub About metadata), Conventional Commits, multi-layer security scanning (Semgrep, Gitleaks, Trivy), dual-engine SBOM/CBOM supply chain & cryptographic governance, automated CI verification test harness, Post-Quantum Cryptography (PQC) readiness scoring, and Node 24 SHA commit pinning."
+version: 3
 created: "2026-07-31"
-updated: "2026-09-27"
+updated: "2026-12-05"
 ---
 
 # Repository Governance Orchestrator
@@ -41,7 +41,7 @@ When executed against a target repository, the orchestrator proceeds through six
 
 ```mermaid
 flowchart TD
-    P0["Phase 0: Profiling & Detection<br/>(Tech Stack, Docker, Manifests)"] --> P1["Phase 1: Developer Experience & DX<br/>(CONTRIBUTING, PR Templates)"]
+    P0["Phase 0: Profiling & Detection<br/>(Tech Stack, Docker, Manifests)"] --> P1["Phase 1: Developer Experience & DX<br/>(CONTRIBUTING, PR Templates, GitHub About)"]
     P1 --> P2["Phase 2: Workflow Automation<br/>(Commit-Lint, Changelog Generation)"]
     P2 --> P3["Phase 3: Dual-Engine Supply Chain & CBOM<br/>(Syft, cbomkit-action, AST Reconciliation, CI Test Harness)"]
     P3 --> P4["Phase 4: Security Pipeline & Hardening<br/>(Semgrep, Gitleaks, Trivy, Node 24 SHA Pinning)"]
@@ -67,6 +67,20 @@ flowchart TD
 ### Phase 1: Documentation & Developer Experience
 1. Scaffold standardized [`CONTRIBUTING.md`](templates/CONTRIBUTING.md) adapted to the repository's technology stack.
 2. Scaffold [`.github/PULL_REQUEST_TEMPLATE.md`](templates/PULL_REQUEST_TEMPLATE.md) with mandatory testing evidence, security impact declarations, and sign-off checklists.
+3. **Audit & Populate GitHub Repository Metadata ("About" Section)** (per `crafting-effective-readmes` Step 3):
+   - Check the repository's GitHub **About** metadata (`description` and `repositoryTopics`):
+     ```bash
+     gh repo view --json description,repositoryTopics --jq '{description, topics: (.repositoryTopics // [] | map(.name))}'
+     ```
+   - **If `description` is empty**, write a crisp, plain-text 1-sentence summary (what the repository does and who/what it is for; no Markdown links, badges, or emojis; under ~160–200 characters) and populate it:
+     ```bash
+     gh repo edit --description "<brief 1-sentence summary of the project>"
+     ```
+   - **If `repositoryTopics` is empty**, add 3–6 relevant lowercase hyphenated topics for discoverability:
+     ```bash
+     gh repo edit --add-topic <topic1> --add-topic <topic2> --add-topic <topic3>
+     ```
+   - **If `description` already exists**, preserve it unless explicitly asked to overwrite or refine it.
 
 ### Phase 2: Workflow Automation, Commit Hygiene & Unattended Updates
 1. Deploy [`.github/workflows/commit-lint.yml`](templates/commit-lint.yml) enforcing Conventional Commits on all pull requests and pushes using `wagoid/commitlint-github-action@v6`.
@@ -146,6 +160,8 @@ python3 skills/repo-governance-orchestrator/scripts/scaffold_governance.py /path
 - `--force`: Overwrites existing files if they already exist in the repository.
 - `--dry-run`: Displays what files would be copied without making filesystem changes.
 - `--app-name <name>`: Customizes the Docker image or application identifier.
+- `--description <text>`: Sets the GitHub repository **About** description via `gh repo edit` (when empty, or always if combined with `--force`).
+- `--topics <t1,t2,...>`: Comma-separated lowercase hyphenated GitHub repository topics to add via `gh repo edit`.
 
 ---
 

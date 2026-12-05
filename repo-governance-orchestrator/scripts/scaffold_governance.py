@@ -20,9 +20,11 @@ Modes:
 """
 
 import argparse
+import json
 import os
 import shutil
 import stat
+import subprocess
 import sys
 from pathlib import Path
 
@@ -57,6 +59,72 @@ def copy_file_safe(src: Path, dst: Path, force: bool = False, dry_run: bool = Fa
     print(f"✅ Installed: {dst}")
     return True
 
+
+def sync_github_about_metadata(
+    repo_dir: Path,
+    description: str = "",
+    topics: str = "",
+    force: bool = False,
+    dry_run: bool = False,
+) -> bool:
+    """Inspect and optionally populate GitHub repository About description & topics via `gh`."""
+    if not shutil.which("gh"):
+        print("⏭️  GitHub CLI (`gh`) not found; skipping repository About metadata check.")
+        return False
+
+    view = subprocess.run(
+        ["gh", "repo", "view", "--json", "description,repositoryTopics"],
+        cwd=str(repo_dir),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if view.returncode != 0:
+        print("⏭️  Not a GitHub-hosted repository or `gh` unauthenticated; skipping About metadata check.")
+        return False
+
+    try:
+        meta = json.loads(view.stdout)
+    except json.JSONDecodeError:
+        return False
+
+    current_desc = (meta.get("description") or "").strip()
+    current_topics = [t.get("name", "") for t in (meta.get("repositoryTopics") or []) if t.get("name")]
+
+    edit_cmd = ["gh", "repo", "edit"]
+    changes = []
+
+    if description and (not current_desc or force):
+        edit_cmd.extend(["--description", description.strip()])
+        changes.append(f"description='{description.strip()}'")
+    elif not current_desc:
+        print("⚠️  GitHub repository description is EMPTY. Pass `--description \"...\"` or run `gh repo edit --description \"...\"`.")
+
+    requested_topics = [t.strip().lower() for t in topics.split(",") if t.strip()]
+    if requested_topics and (not current_topics or force):
+        for topic in requested_topics:
+            edit_cmd.extend(["--add-topic", topic])
+        changes.append(f"topics={requested_topics}")
+    elif not current_topics:
+        print("⚠️  GitHub repository topics are EMPTY. Pass `--topics t1,t2,...` or run `gh repo edit --add-topic ...`.")
+
+    if not changes:
+        if current_desc and current_topics:
+            print(f"✅ GitHub About metadata already populated ({len(current_topics)} topic(s)).")
+        return False
+
+    if dry_run:
+        print(f"[DRY RUN] Would update GitHub About metadata: {', '.join(changes)}")
+        return True
+
+    res = subprocess.run(edit_cmd, cwd=str(repo_dir), capture_output=True, text=True, check=False)
+    if res.returncode == 0:
+        print(f"✅ Updated GitHub About metadata: {', '.join(changes)}")
+        return True
+
+    print(f"⚠️  Failed to update GitHub About metadata: {res.stderr.strip()}", file=sys.stderr)
+    return False
+
 def main():
     parser = argparse.ArgumentParser(
         description="Scaffold repository governance and BOM scanning pipelines onto any codebase."
@@ -82,6 +150,16 @@ def main():
         "--app-name",
         default="",
         help="Application / image tag name (defaults to repository folder name)"
+    )
+    parser.add_argument(
+        "--description",
+        default="",
+        help="Set GitHub repository About description via `gh repo edit` (when empty or with --force)"
+    )
+    parser.add_argument(
+        "--topics",
+        default="",
+        help="Comma-separated lowercase hyphenated GitHub repository topics to add via `gh repo edit`"
     )
 
     args = parser.parse_args()
@@ -134,6 +212,16 @@ def main():
         if is_safe_subpath(ch_dst, repo_dir):
             if copy_file_safe(templates_dir / "changelog.yml", ch_dst, args.force, args.dry_run):
                 installed_items.append(".github/workflows/changelog.yml")
+
+        # GitHub About metadata check / sync
+        if sync_github_about_metadata(
+            repo_dir,
+            description=args.description,
+            topics=args.topics,
+            force=args.force,
+            dry_run=args.dry_run,
+        ):
+            installed_items.append("github:about-metadata")
 
     # 2. Security Pipeline Scaffolding
     if args.mode in ("full", "security-only"):
