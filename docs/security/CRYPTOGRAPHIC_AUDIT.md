@@ -16,8 +16,8 @@
 | Evaluation Layer | Coverage / Status | Audit Confidence Assessment |
 |---|---|---|
 | **First-Party Code (`src/`, `scripts/`)** | **100% Audited** (2 Crypto Primitive(s) Inventoried across PowerShell (1), Python (1), Shell (1)) | 🟢 **HIGH** (Direct AST & SAST verified) |
-| **Third-Party Supply Chain** | **68.2%** (15 of 22 dependencies cataloged) | 🟡 MEDIUM (Known profiles assimilated) |
-| **Overall Audit Confidence Score** | **69.6%** | 🟡 MEDIUM (7 unassimilated supply chain dependencies) |
+| **Third-Party Supply Chain** | **65.2%** (15 of 23 dependencies cataloged) | 🟡 MEDIUM (Known profiles assimilated) |
+| **Overall Audit Confidence Score** | **66.7%** | 🟡 MEDIUM (8 unassimilated supply chain dependencies) |
 
 | **System OS Inventory** | **Pending Update** | 🟡 **Warning** (Local OS crypto components not yet inventoried) |
 
@@ -46,6 +46,7 @@
 
 | Dependency Name | Version | Package URL (purl) | Status |
 |---|---|---|---|
+| `dependabot/fetch-metadata` | v3.1.0 | `pkg:github/dependabot/fetch-metadata@v3.1.0` | 🟡 Unassimilated (No upstream CBOM) |
 | `anthropic` | 0.39.0 | `pkg:pypi/anthropic@0.39.0` | 🟡 Unassimilated (No upstream CBOM) |
 | `brotli` | 1.1 | `pkg:pypi/brotli@1.1` | 🟡 Unassimilated (No upstream CBOM) |
 | `fonttools` | 4.50 | `pkg:pypi/fonttools@4.50` | 🟡 Unassimilated (No upstream CBOM) |
