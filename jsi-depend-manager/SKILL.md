@@ -74,7 +74,7 @@ python3 scripts/detect_ecosystems.py --repo org/repo --format yaml
    - Existing custom `ignore:` rules and `assignees:` in `.github/dependabot.yml` (preserve them).
    - Conventional Commit enforcement (`commit-lint.yml` / `commitlint.config.*`): include `commit-message: { prefix: "chore(deps)" }` (or `ci(deps)` / `chore(docker)`).
    - ADR governance gates (`scripts/adr_gatekeeper.py` / `docs/adr/`): when modifying `.github/workflows/*.yml` or adding ecosystems like `docker`, author a matching MADR in `docs/adr/` and update `docs/adr/README.md` in the same PR so the ADR gate passes.
-4. Generate `.github/dependabot.yml` using only detected ecosystems (applying `cooldown: default-days: 4`, `groups:` for `minor`/`patch`, and `github-actions` updates).
+4. Generate `.github/dependabot.yml` using only detected ecosystems (applying `cooldown: default-days: 4`, `groups:` for `minor`/`patch`, and `github-actions` updates **only** when `.github/workflows/*.yml` or `action.yml` exists — omit `github-actions` on `NO_CI` repos).
 5. Open a pull request on branch `chore/setup-dependabot` in each eligible repository — never commit directly to the default branch.
 
 ---
@@ -173,3 +173,4 @@ Present results in this exact format:
 | `pip` and `uv` both detected in Python repo | `pyproject.toml` + `uv.lock` present alongside legacy `requirements.txt` | Prefer `uv` if `uv.lock` is authoritative; keep `pip` only for separate non-uv requirement directories |
 | `Unknown JSON field: "autoMergeAllowed"` from `gh repo view` | Older/divergent `gh` CLI GraphQL schema omits `autoMergeAllowed` | Query REST API instead: `gh api repos/<repo> --jq '.allow_auto_merge'` |
 | `ADR Significance & Integrity Gate` fails on rollout PR | Repo enforces `adr_gatekeeper.py` on `.github/workflows/*.yml` or `docker` changes | Add a numbered MADR in `docs/adr/` and update `docs/adr/README.md` in the same PR |
+| `dependency_file_not_found: /action.yml or /.github/workflows/<anything>.yml not found` | `package-ecosystem: github-actions` was added to a `NO_CI` repo with no workflows or root `action.yml` | Remove `github-actions` from `.github/dependabot.yml` until the repo adds a workflow or action |

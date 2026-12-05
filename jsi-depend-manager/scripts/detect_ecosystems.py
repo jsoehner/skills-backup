@@ -21,7 +21,7 @@ from typing import Any
 
 # Ordered ecosystem detection rules: (ecosystem_name, group_key, filename_patterns, supports_cooldown)
 ECOSYSTEM_RULES: list[tuple[str, str, list[str], bool]] = [
-    ("github-actions", "gha-minor-and-patch", [".github/workflows/*.yml", ".github/workflows/*.yaml"], False),
+    ("github-actions", "gha-minor-and-patch", [".github/workflows/*.yml", ".github/workflows/*.yaml", "action.yml", "action.yaml", ".github/actions/*/action.yml", ".github/actions/*/action.yaml"], False),
     ("uv", "python-uv-updates", ["uv.lock"], True),
     ("pip", "python-updates", ["requirements.txt", "requirements-*.txt", "requirements/*.txt", "pyproject.toml", "setup.py", "setup.cfg", "Pipfile", "poetry.lock"], True),
     ("bun", "bun-updates", ["bun.lock", "bun.lockb"], True),
@@ -186,19 +186,20 @@ def inspect_remote(repo: str) -> dict[str, Any]:
 def render_dependabot_yaml(ecosystems: dict[str, list[str]]) -> str:
     """Render a standardized multi-ecosystem .github/dependabot.yml from detected ecosystems."""
     rule_map = {eco: (group, cooldown) for eco, group, _pats, cooldown in ECOSYSTEM_RULES}
-    lines = [
-        "version: 2",
-        "",
-        "multi-ecosystem-groups:",
-        "  all-minor-and-patch:",
-        "    schedule:",
-        '      interval: "weekly"',
-        '      day: "monday"',
-        '      time: "06:00"',
-        '      timezone: "UTC"',
-        "",
-        "updates:",
-    ]
+    has_cooldown_eco = any(rule_map.get(eco, ("", False))[1] for eco in ecosystems)
+    lines = ["version: 2", ""]
+    if has_cooldown_eco:
+        lines.extend([
+            "multi-ecosystem-groups:",
+            "  all-minor-and-patch:",
+            "    schedule:",
+            '      interval: "weekly"',
+            '      day: "monday"',
+            '      time: "06:00"',
+            '      timezone: "UTC"',
+            "",
+        ])
+    lines.append("updates:")
 
     # Always include github-actions first if present (or as baseline)
     ordered_ecos = sorted(ecosystems.keys(), key=lambda x: (x != "github-actions", x))

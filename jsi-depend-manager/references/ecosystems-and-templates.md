@@ -22,7 +22,7 @@ Complete reference for configuring GitHub Dependabot v2 across all major program
 | **Swift** | `swift` | `Package.swift`, `Package.resolved` | `swift-updates` | SwiftPM only; CocoaPods/Carthage are not native Dependabot ecosystems. |
 | **Dart / Flutter** | `pub` | `pubspec.yaml`, `pubspec.lock` | `dart-flutter-updates` | Respects Flutter SDK version constraints in `pubspec.yaml`. |
 | **Elixir** | `mix` | `mix.exs`, `mix.lock` | `elixir-updates` | Updates Hex dependencies in `mix.exs` and `mix.lock`. |
-| **GitHub Actions** | `github-actions` | `.github/workflows/*.yml`, `.github/workflows/*.yaml`, `.github/actions/**/action.yml` | `gha-updates` | **Always include** on every GitHub repo. Auto-updates 40-char SHA pins and preserves version comments. |
+| **GitHub Actions** | `github-actions` | `.github/workflows/*.yml`, `.github/workflows/*.yaml`, `action.yml`, `.github/actions/**/action.yml` | `gha-updates` | **Include whenever workflows or `action.yml` exist** (omit on `NO_CI` repos to avoid `dependency_file_not_found`). Auto-updates 40-char SHA pins and preserves version comments. |
 | **Docker** | `docker` | `Dockerfile`, `Dockerfile.*`, `*.Dockerfile` | `docker-updates` | Use `directories: ["**/*"]` or explicit paths if Dockerfiles live in `docker/` or service subdirs. |
 | **Docker Compose** | `docker-compose` | `docker-compose*.yml`, `docker-compose*.yaml`, `compose*.yml`, `compose*.yaml` | `docker-compose-updates` | Distinct from `docker`; updates `image:` tags inside Compose manifests. |
 | **Terraform** | `terraform` | `*.tf`, `.terraform.lock.hcl` | `terraform-updates` | Updates provider constraints and module versions; often lives in `infra/` or `terraform/`. |
@@ -68,7 +68,7 @@ multi-ecosystem-groups:
       timezone: "UTC"
 
 updates:
-  # --- GitHub Actions (Include on ALL repositories) ---
+  # --- GitHub Actions (Include when workflows or action.yml exist; omit on NO_CI repos) ---
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
