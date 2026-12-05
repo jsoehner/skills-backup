@@ -9,9 +9,10 @@ Use this reference when deploying automated Dependabot PR merging or troubleshoo
 Before deploying `.github/workflows/dependabot-auto-merge.yml` to any repository, verify:
 
 1. **Automated CI Exists**: The repository has at least one required status check workflow (`test`, `build`, `lint`, or `security-governance`) that runs on `pull_request`. Never deploy auto-merge to a repo with zero CI checks.
-2. **GitHub Auto-Merge Enabled**: Repository setting **Allow auto-merge** is enabled (`gh repo view <repo> --json autoMergeAllowed --jq '.autoMergeAllowed'`).
+2. **GitHub Auto-Merge Enabled**: Repository setting **Allow auto-merge** is enabled (`gh api repos/<repo> --jq '.allow_auto_merge'`).
 3. **Actions Permissions**: Under *Settings → Actions → General → Workflow permissions*, **Allow GitHub Actions to create and approve pull requests** is enabled if branch protection requires approving reviews.
-4. **Action SHA Pinning**: Always resolve and pin `dependabot/fetch-metadata` to its latest verified 40-character commit SHA before committing (verify current SHA via `gh api repos/dependabot/fetch-metadata/git/ref/tags/v2` or latest release tag).
+4. **Action SHA Pinning**: Always resolve and pin `dependabot/fetch-metadata` to its latest verified 40-character commit SHA before committing (verify current SHA via `gh api repos/dependabot/fetch-metadata/releases/latest` and `git/ref/tags/<tag>`).
+5. **Conflict Check Against Existing Auto-Merge Workflows**: Inspect `.github/workflows/` for existing PR automation (e.g. `auto-manage-prs.yml`) that matches `dependabot[bot]` without semver checks. Remove `dependabot[bot]` from blanket auto-merge workflows so major bumps cannot bypass `dependabot-auto-merge.yml`.
 
 ---
 
@@ -31,12 +32,14 @@ permissions:
 jobs:
   dependabot-auto-merge:
     runs-on: ubuntu-latest
-    if: github.actor == 'dependabot[bot]'
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == 'dependabot[bot]'
     steps:
       - name: Fetch Dependabot metadata
         id: metadata
         # Pin to full 40-char commit SHA (verify latest release SHA before rollout)
-        uses: dependabot/fetch-metadata@08eff52bf64351f401fb50d4972fa95b9f2c2d1b # v2.4.0
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
         with:
           github-token: "${{ secrets.GITHUB_TOKEN }}"
 

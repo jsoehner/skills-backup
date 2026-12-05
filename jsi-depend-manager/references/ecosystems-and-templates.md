@@ -46,6 +46,9 @@ Complete reference for configuring GitHub Dependabot v2 across all major program
 4. **Major vs. Minor/Patch Separation**:
    - Group only `update-types: ["minor", "patch"]` into auto-mergeable batches.
    - Leave `major` updates ungrouped (one PR per major dependency) so breaking changes are isolated, easy to bisect, and require human review.
+5. **Conventional Commits & Preserving Existing Customizations**:
+   - On repositories running `commitlint`, include `commit-message: { prefix: "chore(deps)" }` (`ci(deps)` for `github-actions`, `chore(docker)` for `docker`) so Dependabot PR titles pass CI.
+   - Always preserve existing custom `ignore:` rules and `assignees:` when standardizing an existing `.github/dependabot.yml`.
 
 ---
 

@@ -118,17 +118,14 @@ def inspect_local(path: str) -> dict[str, Any]:
 
 
 def inspect_remote(repo: str) -> dict[str, Any]:
-    rc, out, err = run_gh([
-        "repo", "view", repo, "--json",
-        "nameWithOwner,isFork,isArchived,defaultBranchRef,parent,autoMergeAllowed",
-    ])
+    rc, out, err = run_gh(["api", f"repos/{repo}"])
     if rc != 0:
-        return {"target": repo, "mode": "remote", "error": err or "gh repo view failed", "eligible": False}
+        return {"target": repo, "mode": "remote", "error": err or "gh api repos failed", "eligible": False}
 
     meta = json.loads(out)
-    is_fork = bool(meta.get("isFork"))
-    is_archived = bool(meta.get("isArchived"))
-    default_branch = (meta.get("defaultBranchRef") or {}).get("name", "main")
+    is_fork = bool(meta.get("fork"))
+    is_archived = bool(meta.get("archived"))
+    default_branch = meta.get("default_branch") or "main"
 
     fork_status = "STANDALONE"
     eligible = not is_archived
@@ -136,7 +133,7 @@ def inspect_remote(repo: str) -> dict[str, Any]:
         fork_status = "ARCHIVED"
     elif is_fork:
         parent = meta.get("parent") or {}
-        parent_slug = f"{parent.get('owner', {}).get('login', '')}/{parent.get('name', '')}".strip("/")
+        parent_slug = parent.get("full_name", "").strip("/")
         fork_status = "FORK_ACTIVE"
         eligible = False
         if parent_slug:
@@ -179,7 +176,7 @@ def inspect_remote(repo: str) -> dict[str, Any]:
         "default_branch": default_branch,
         "fork_status": fork_status,
         "eligible": eligible,
-        "auto_merge_allowed": bool(meta.get("autoMergeAllowed")),
+        "auto_merge_allowed": bool(meta.get("allow_auto_merge")),
         "has_ci": has_ci,
         "has_dependabot_yml": has_dependabot,
         "ecosystems": ecosystems,

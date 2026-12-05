@@ -64,14 +64,18 @@ python3 scripts/detect_ecosystems.py --repo org/repo --format yaml
 **Do NOT load** `references/auto-merge-and-ci.md` for this workflow unless the user also requests CI auto-merge setup.
 
 ### Execution Protocol
-1. Run `scripts/detect_ecosystems.py` across the target repository list and present a **dry-run summary** (detected ecosystems, skipped active forks, repos missing CI) for user confirmation.
+1. Run `scripts/detect_ecosystems.py` across the target repository list and present a **dry-run summary** (detected ecosystems, skipped active forks, repos missing CI) for user confirmation. For multi-repo fleets, offer a **single-repo pilot PR** first before rolling out fleet-wide.
 2. Enable Dependabot vulnerability alerts and automated security fixes where missing:
    ```bash
    gh api -X PUT "repos/$repo/vulnerability-alerts"
    gh api -X PUT "repos/$repo/automated-security-fixes"
    ```
-3. Generate `.github/dependabot.yml` using only detected ecosystems (applying `cooldown: default-days: 4`, `groups:` for `minor`/`patch`, and `github-actions` updates).
-4. Open a pull request on branch `chore/setup-dependabot` in each eligible repository — never commit directly to the default branch.
+3. Before generating `.github/dependabot.yml`, inspect the target repo for:
+   - Existing custom `ignore:` rules and `assignees:` in `.github/dependabot.yml` (preserve them).
+   - Conventional Commit enforcement (`commit-lint.yml` / `commitlint.config.*`): include `commit-message: { prefix: "chore(deps)" }` (or `ci(deps)` / `chore(docker)`).
+   - ADR governance gates (`scripts/adr_gatekeeper.py` / `docs/adr/`): when modifying `.github/workflows/*.yml` or adding ecosystems like `docker`, author a matching MADR in `docs/adr/` and update `docs/adr/README.md` in the same PR so the ADR gate passes.
+4. Generate `.github/dependabot.yml` using only detected ecosystems (applying `cooldown: default-days: 4`, `groups:` for `minor`/`patch`, and `github-actions` updates).
+5. Open a pull request on branch `chore/setup-dependabot` in each eligible repository — never commit directly to the default branch.
 
 ---
 
@@ -167,3 +171,5 @@ Present results in this exact format:
 | `gh pr merge --auto` fails with `Auto-merge is not allowed` | Repo setting "Allow auto-merge" is disabled | Enable via `gh repo edit <repo> --enable-auto-merge` (with approval) or merge synchronously once checks pass |
 | Dependabot PR fails with lockfile conflict in monorepo | Multiple PRs modified the same lockfile concurrently | Comment `@dependabot rebase` via `gh pr comment <num> --repo <repo> --body "@dependabot rebase"` |
 | `pip` and `uv` both detected in Python repo | `pyproject.toml` + `uv.lock` present alongside legacy `requirements.txt` | Prefer `uv` if `uv.lock` is authoritative; keep `pip` only for separate non-uv requirement directories |
+| `Unknown JSON field: "autoMergeAllowed"` from `gh repo view` | Older/divergent `gh` CLI GraphQL schema omits `autoMergeAllowed` | Query REST API instead: `gh api repos/<repo> --jq '.allow_auto_merge'` |
+| `ADR Significance & Integrity Gate` fails on rollout PR | Repo enforces `adr_gatekeeper.py` on `.github/workflows/*.yml` or `docker` changes | Add a numbered MADR in `docs/adr/` and update `docs/adr/README.md` in the same PR |
