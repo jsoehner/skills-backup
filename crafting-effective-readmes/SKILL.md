@@ -1,6 +1,6 @@
 ---
 name: crafting-effective-readmes
-description: Use when writing or improving README files. Not all READMEs are the same — provides templates and guidance matched to your audience and project type.
+description: Use when writing, reviewing, or updating README files. Matches README structure to audience and project type, automatically parses existing READMEs and ADR directories to enforce the Last-4 ADRs progressive disclosure standard (linking to the ADR README), and ensures GitHub About metadata is populated.
 ---
 
 # Crafting Effective READMEs
@@ -47,6 +47,20 @@ READMEs answer questions your audience will have. Different audiences need diffe
 2. Check against actual project state (package.json, main files, etc.)
 3. Flag outdated sections
 4. Update "Last reviewed" date if present
+
+### Step 2.5: Automatic ADR Parsing & Last-4 Enforcement (MANDATORY on Every Invocation)
+
+Whenever this skill is invoked on a repository — **without waiting for the user to ask** — automatically inspect the repository for existing ADRs (`docs/adr/`, `docs/adrs/`, `adr/`, or `doc/adr/`) and parse `README.md`:
+
+1. **Run the bundled ADR sync helper** (or perform the equivalent parse directly):
+   ```bash
+   python3 scripts/sync_readme_adrs.py /path/to/repo --apply
+   ```
+2. **If numbered ADRs exist**:
+   - List **only the latest 4 ADRs** (highest ADR numbers first), each as a concise 1-line summary linked to its ADR file.
+   - Follow the 4-item list with a closing link to the ADR index README (e.g., `docs/adr/README.md`) showing the total ADR count so readers can browse the full decision history.
+   - Consolidate or replace any existing verbose/scattered ADR list in `README.md` so no more than 4 ADRs ever appear in the root README.
+3. **If no ADRs exist**: Do not add an empty ADR section.
 
 ### Step 3: Summarize & Populate GitHub Repository "About" Section
 

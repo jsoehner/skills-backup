@@ -222,6 +222,15 @@ Before and after deploying, verify the deployment status across your runtimes:
 - `CHANGELOG.md`: History of updates and new skills.
 - `SKILL.md`: Documentation for every individual skill.
 
+## Architecture Decisions (ADRs)
+
+- **[ADR-0017: Export `PIP_CLIENT_CERT` mTLS Bundle and Secret Fallback Guard in `trusted-oss-github-setup` CI Template](docs/adr/0017-trusted-oss-ci-pip-mtls-client-cert-and-secret-fallback.md)** — Repositories onboarded with the `trusted-oss-github-setup` skill receive a reusable GitHub Actions step from `trusted-oss-github-setup/te...
+- **[ADR 0016: Fork Guardrail and Pre-Flight Memory Retrieval Protocol](docs/adr/0016-fork-guardrail-and-preflight-memory-protocol.md)** — Autonomous AI agent runtimes (such as Gemini CLI, Pi Agent, Claude Code, and OpenCode) frequently execute across diverse local and remote...
+- **[ADR 0015: Addition of powershell-pro Shell Skill and Harness Interop](docs/adr/0015-powershell-pro-skill-and-harness-interop.md)** — Cross-platform AI harnesses and terminal agents frequently operate in environments where PowerShell (`pwsh` or `powershell.exe`) is the d...
+- **[ADR 0014: Independent Repository for Skills Backup](docs/adr/0014-independent-repository-for-skills-backup.md)** — The `skills-backup` directory has grown into a comprehensive source of truth for all AI skills, including metadata, scripts, and categori...
+
+Browse the complete decision log (17 total ADRs) in [docs/adr/README.md](docs/adr/README.md).
+
 ## Contributing
 
 To add a new skill:
