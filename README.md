@@ -399,7 +399,7 @@ flowchart TD
 
 ## 📚 Skill Catalog & Navigation
 
-This repository manages **494** modular AI skills across 12 primary domains.
+This repository manages **495** modular AI skills across 12 primary domains.
 
 ### Overview
 
@@ -410,7 +410,7 @@ This repository manages **494** modular AI skills across 12 primary domains.
 | [📓 Notion Integration](#-notion-integration) | **4** | [Full Doc ↗](categories/notion_integration.md) |
 | [🤖 AI, RAG & LLM Engineering](#-ai-llm-engineering) | **5** | [Full Doc ↗](categories/ai_llm_engineering.md) |
 | [🗄️ Databases & Data Engineering](#-databases-data) | **2** | [Full Doc ↗](categories/databases_data.md) |
-| [🔒 Security, Compliance & Hardening](#-security-compliance) | **5** | [Full Doc ↗](categories/security_compliance.md) |
+| [🔒 Security, Compliance & Hardening](#-security-compliance) | **6** | [Full Doc ↗](categories/security_compliance.md) |
 | [☁️ DevOps, Cloud & Infrastructure](#-devops-cloud) | **4** | [Full Doc ↗](categories/devops_cloud.md) |
 | [🏗️ Architecture & Engineering Practices](#-software-architecture) | **10** | [Full Doc ↗](categories/software_architecture.md) |
 | [💻 Software Engineering & Frameworks](#-software-languages) | **8** | [Full Doc ↗](categories/software_languages.md) |
@@ -447,9 +447,9 @@ This repository manages **494** modular AI skills across 12 primary domains.
 [`data-platform-orchestrator`](data-platform-orchestrator/SKILL.md) • [`database-schema-designer`](database-schema-designer/SKILL.md)
 
 ### 🔒 Security, Compliance & Hardening
-📁 *Full Documentation: [🔒 Security, Compliance & Hardening Document](categories/security_compliance.md) (5 skills)*
+📁 *Full Documentation: [🔒 Security, Compliance & Hardening Document](categories/security_compliance.md) (6 skills)*
 
-[`anti-reversing-techniques`](anti-reversing-techniques/SKILL.md) • [`dependency-security-audit`](dependency-security-audit/SKILL.md) • [`security-agent-orchestrator`](security-agent-orchestrator/SKILL.md) • [`security-audit-orchestrator`](security-audit-orchestrator/SKILL.md) • [`security-governance-orchestrator`](security-governance-orchestrator/SKILL.md)
+[`anti-reversing-techniques`](anti-reversing-techniques/SKILL.md) • [`dependency-security-audit`](dependency-security-audit/SKILL.md) • [`security-agent-orchestrator`](security-agent-orchestrator/SKILL.md) • [`security-audit-orchestrator`](security-audit-orchestrator/SKILL.md) • [`security-governance-orchestrator`](security-governance-orchestrator/SKILL.md) • [`security-scan-scope-hygiene`](security-scan-scope-hygiene/SKILL.md)
 
 ### ☁️ DevOps, Cloud & Infrastructure
 📁 *Full Documentation: [☁️ DevOps, Cloud & Infrastructure Document](categories/devops_cloud.md) (4 skills)*
@@ -485,3 +485,4 @@ This repository manages **494** modular AI skills across 12 primary domains.
 📁 *Full Documentation: [Other User Skills Document](categories/other_user.md) (18 skills)*
 
 [`advisor`](advisor/SKILL.md) • [`codex`](codex/SKILL.md) • [`command-creator`](command-creator/SKILL.md) • [`competitive-ads-extractor`](competitive-ads-extractor/SKILL.md) • [`crafting-effective-readmes`](crafting-effective-readmes/SKILL.md) • [`delegate`](delegate/SKILL.md) • [`jira`](jira/SKILL.md) • [`mermaid-diagrams`](mermaid-diagrams/SKILL.md) • [`multimedia-production-orchestrator`](multimedia-production-orchestrator/SKILL.md) • [`nano-banana-pro`](nano-banana-pro/SKILL.md) • [`oracle`](oracle/SKILL.md) • [`parallax-landing-page`](parallax-landing-page/SKILL.md) • [`perplexity`](perplexity/SKILL.md) • [`planner`](planner/SKILL.md) • [`plugin-forge`](plugin-forge/SKILL.md) • [`scout`](scout/SKILL.md) • [`ship-learn-next`](ship-learn-next/SKILL.md) • [`worker`](worker/SKILL.md)
+
