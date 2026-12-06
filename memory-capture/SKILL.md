@@ -1,6 +1,6 @@
 ---
 name: memory-capture
-description: Automatically classify, route, and retrieve agent outputs, findings, policies, or troubleshooting logs into OKF or ChromaDB RAG.
+description: Automatically classify, route, sync, and retrieve agent outputs, findings, policies, or troubleshooting logs across OKF, ChromaDB, and the private multi-workstation Agent Memory Vault.
 ---
 
 # Memory Capture & Retrieval Skill
@@ -58,10 +58,11 @@ This will automatically create:
 
 When completing a task or documenting a decision:
 
-1. **Format the Output**:
+1. **Format the Output & Enforce Anti-Collision Slug Naming**:
    Write the knowledge summary into a temporary file or directly into `~/memory_system/inbox/<filename>.md` (or `$MEMORY_INBOX/<filename>.md`).
-   - Use descriptive lowercase slugs for `<filename>` (e.g. `raw_master_preservation_and_viewable_separation.md`).
-   - Do **not** prefix filenames with dates (e.g. avoid `2026-10-04-`); capture dates are tracked automatically by the filesystem and indexing metadata.
+   - Use descriptive, project- or domain-scoped lowercase `snake_case` slugs: `<project_or_domain>_<topic>_<outcome>.md` (e.g. `media_manager_engineering_lessons_learned.md`, `spring_ai_blog_agent_sast_remediation_report.md`).
+   - **NEVER** use generic filenames (`LESSONS_LEARNED.md`, `SKILL.md`, `README.md`, `sast_report.md`, `notes.md`, `summary.md`, `test_sample.md`) — generic slugs collide across workstations during multi-machine vault sync.
+   - **NEVER** prefix filenames with dates (e.g. avoid `2026-10-04-`); capture dates are tracked automatically by the filesystem and indexing metadata.
 
 2. **Specify Classification Hint (Header Standard)**:
    Always provide a descriptive title directly on the header line to guarantee clean display in memory inspection and search tools:
@@ -109,3 +110,20 @@ When querying historical agent memory:
 ## Classification Standard
 - **OKF (`~/memory_system/knowledge/okf`)**: High-level rules, team standards, architectural design decisions, and security policies.
 - **CHROMA (`~/memory_system/db`)**: Specific bug fixes, terminal outputs, error tracebacks, API snippets, and step-by-step guides.
+
+---
+
+## Multi-Workstation Sync & Lifecycle Management (`agent-memory-vault`)
+
+Local memory syncs automatically across Linux, macOS, and Windows workstations via the private `jsoehner/agent-memory-vault` repository (`~/memory_sync`):
+
+- **Automatic background sync**: Triggered on every `capture_knowledge.py` / `manage_memory.py` mutation, on harness `SessionStart`, and every 30 minutes via native OS timers (`systemd` / `launchd` / Task Scheduler).
+- **One-command workstation bootstrap**: Clone `agent-memory-vault` to `~/memory_sync` and run `python3 ~/memory_sync/bootstrap.py` (`py -3` on Windows). Bootstrap creates a pre-sync `.zip` safety backup, preserves any same-slug local vs. vault collisions as `<slug>__<workstation>` before pulling, summarizes new additions and merge candidates, and prompts before pushing.
+- **Lifecycle CLI (`manage_memory.py`)**:
+  ```bash
+  python3 ~/memory_system/manage_memory.py summary          # Review outcomes & hit counts
+  python3 ~/memory_system/manage_memory.py edit <id>        # Edit & re-index (archives prior version)
+  python3 ~/memory_system/manage_memory.py delete <id>      # Archive, delete & propagate tombstone
+  python3 ~/memory_system/manage_memory.py promote <id>     # Graduate short-term lesson to OKF
+  python3 ~/memory_system/manage_memory.py sync status      # Check local vs vault diff
+  ```

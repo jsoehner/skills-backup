@@ -485,4 +485,3 @@ This repository manages **494** modular AI skills across 12 primary domains.
 📁 *Full Documentation: [Other User Skills Document](categories/other_user.md) (18 skills)*
 
 [`advisor`](advisor/SKILL.md) • [`codex`](codex/SKILL.md) • [`command-creator`](command-creator/SKILL.md) • [`competitive-ads-extractor`](competitive-ads-extractor/SKILL.md) • [`crafting-effective-readmes`](crafting-effective-readmes/SKILL.md) • [`delegate`](delegate/SKILL.md) • [`jira`](jira/SKILL.md) • [`mermaid-diagrams`](mermaid-diagrams/SKILL.md) • [`multimedia-production-orchestrator`](multimedia-production-orchestrator/SKILL.md) • [`nano-banana-pro`](nano-banana-pro/SKILL.md) • [`oracle`](oracle/SKILL.md) • [`parallax-landing-page`](parallax-landing-page/SKILL.md) • [`perplexity`](perplexity/SKILL.md) • [`planner`](planner/SKILL.md) • [`plugin-forge`](plugin-forge/SKILL.md) • [`scout`](scout/SKILL.md) • [`ship-learn-next`](ship-learn-next/SKILL.md) • [`worker`](worker/SKILL.md)
-
