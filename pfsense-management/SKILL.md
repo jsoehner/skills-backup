@@ -12,15 +12,17 @@ description: >
 
 # pfSense Management
 
-Manage pfSense appliances (CE editions, 2.x series) through two complementary
-channels. Prefer SSH for anything scripted or repetitive; use the Web UI for
-settings that have no CLI equivalent or when SSH is unavailable.
+Manage pfSense appliances (CE editions, 2.x series) through three channels, in
+order of preference: SSH for scripted/repetitive work, purpose-built playback
+scripts for common admin actions, and the Web UI for settings with no CLI or
+script equivalent.
 
 ## Connection Decision Tree
 
 ```
 Need to run commands or inspect config?
  ├─ SSH key available and working? ──yes──> SSH (see "SSH Access")
+ │    └─ Common admin action? ──> check playback scripts first (see playbook)
  ├─ No SSH but Web UI reachable? ────────> Web UI (see "Web UI Access")
  └─ Neither? ──> Ask user for credentials / console access. STOP.
 ```
@@ -102,12 +104,13 @@ sed -n 'START,ENDp' /cf/conf/config.xml
 Map logical settings to XML sections using `references/config-structure.md`.
 
 ### Modify configuration
-Two safe paths:
+Three paths, in order of preference:
 
-1. **Web UI** — preferred for single changes; let pfSense regenerate derived
-   files.
-2. **Direct file edit + apply** — only when the Web UI cannot do it. Edit the
-   relevant file, then trigger the correct reload. Never hand-edit
+1. **Playback script** — check `references/automation-playbook.md` first; many
+   admin actions have a purpose-built, safe script (`pfSsh.php playback <name>`).
+2. **Web UI** — for single changes; let pfSense regenerate derived files.
+3. **PHP config API** — `config_set_path()` + `write_config()` for custom
+   changes. `write_config()` auto-backs up and logs the change. Never hand-edit
    `/etc/crontab` (see `references/known-gotchas.md`, "cron").
 
 After any change, verify by re-reading state, not by trusting the HTTP 200.
@@ -155,6 +158,7 @@ by the `updatedns` class. Key behaviors (see `references/known-gotchas.md`,
 | Never commit secrets to this skill or repo | Public skill repos leak credentials |
 | Always verify changes by re-reading state | HTTP 200 ≠ applied |
 | Keep a backup before major changes | `diag_backup.php` or `config.xml` copy |
+| Confirm before running playback scripts | They run as root with no prompt |
 
 ## Reference Files
 
@@ -162,6 +166,7 @@ by the `updatedns` class. Key behaviors (see `references/known-gotchas.md`,
 - `references/webui-page-map.md` — categorized map of all Web UI pages
 - `references/config-structure.md` — config.xml section map
 - `references/cli-commands.md` — useful on-device shell commands
+- `references/automation-playbook.md` — playback scripts, PHP config API, service control, packages, privileges
 - `references/known-gotchas.md` — hard-won pitfalls and fixes
 - `references/site-profile.md` — environment-specific facts (fill per site)
 - `scripts/pfs.ps1` — reusable Web UI helper (credentials via env vars)
