@@ -106,12 +106,16 @@ access.
 
 ## SMTP notifications fail silently
 
-**Symptom:** No alert email when something breaks.
-**Cause:** Port 25 blocked by the ISP or upstream router; pfSense SMTP defaults
-to port 25.
-**Fix:** Configure an authenticated relay on port 587 (or 465) in
-System → Advanced → Notifications / or the notification provider settings.
-Verify with a test message.
+**Symptom:** No alert email when something breaks; log shows
+`Could not send the message ... Failed to connect socket: Operation timed out`.
+**Common causes:**
+- Port 25 blocked by ISP/upstream; pfSense defaults to port 25.
+- The configured relay host is **up but has no SMTP service listening**
+  (ping works, ports 25/587/465 closed) — times out silently, not refused.
+- M365/Exchange Online Basic auth is being retired; pfSense Notifications only
+  supports PLAIN/LOGIN (no OAuth2). See `smtp-notifications.md`.
+**Fix:** Point at an authenticated relay on 587/465, or a third-party relay.
+Verify with a test message. Full diagnosis workflow in `smtp-notifications.md`.
 
 ## PowerShell quoting when driving ssh
 
@@ -141,3 +145,28 @@ cp /cf/conf/config.xml /root/config.xml.bak.$(date +%s)
 ```
 
 Or use Web UI → Diagnostics → Backup & Restore.
+
+## PHP "Call to undefined function" during filter reload
+
+**Symptom:** `Uncaught Error: Call to undefined function
+filter_generate_dummynet_rules() in /etc/inc/filter.inc:934` during a filter
+reload (`filter_configure_sync()`).
+
+**Cause:** The function is defined in `/etc/inc/shaper.inc`, not `filter.inc`.
+The normal reload script `rc.filter_configure_sync` *does* `require_once
+("shaper.inc")`, so routine reloads are fine. This error surfaced once from a
+stdin-fed PHP invocation (`Standard input code(N)`) — a rare/dynamic code path
+inside the `check_reload_status` binary, likely a race during a config apply.
+
+**Diagnosis pattern for any "undefined function" fatal:**
+1. `grep -rn "function <name>" /etc/inc/` — find where it's actually defined.
+2. `/usr/local/bin/php -l /etc/inc/<file>.inc` — rule out syntax corruption.
+3. `grep -c "<name>" /var/log/system.log` — one-off vs recurring.
+4. Check the invoking `rc.*` script's `require_once` list.
+
+**Note:** `check_reload_status` is a compiled binary, not a script — you can't
+grep its source on-box. `Standard input code` in a stack trace means PHP read
+the code from stdin (a generated/rare path), not a file.
+
+**Status:** Transient and self-recovering (the filter reloads cleanly
+afterward). Monitor for recurrence rather than patching core files.

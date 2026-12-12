@@ -167,6 +167,7 @@ by the `updatedns` class. Key behaviors (see `references/known-gotchas.md`,
 - `references/config-structure.md` — config.xml section map
 - `references/cli-commands.md` — useful on-device shell commands
 - `references/automation-playbook.md` — playback scripts, PHP config API, service control, packages, privileges
+- `references/smtp-notifications.md` — SMTP/notification diagnosis, M365/Outlook auth deprecation
 - `references/known-gotchas.md` — hard-won pitfalls and fixes
 - `references/site-profile.md` — environment-specific facts (fill per site)
 - `scripts/pfs.ps1` — reusable Web UI helper (credentials via env vars)

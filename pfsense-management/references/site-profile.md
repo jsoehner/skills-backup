@@ -33,7 +33,7 @@ Hostname:             pfsense.example.local
 WAN topology:         double-NAT (WAN is private 192.168.2.x behind upstream)
 WAN interface:        igc0 (192.168.2.x/24 via DHCP)
 LAN interface:        igc3 (192.168.100.254/24)
-Other interfaces:     opt1 "WIFI" (igc2, 192.168.5.1/24), opt2 "VPN" (ovpns1, 192.168.200.1/24)
+Other interfaces:     opt1 "WiFi" (igc2, 192.168.5.1/24; DHCP pool 192.168.5.10-40; Google Pro WiFi WAN pinned at 192.168.5.3 -> downstream LAN 192.168.10.0/24), opt2 "VPN" (ovpns1, 192.168.200.0/24)
 DDNS clients:         1 legacy noip-free + 1 custom (DuckDNS-style URL)
 DDNS hostnames:       <public hostnames>
 Installed packages:   acme, haproxy, miniupnpd, openvpn-client-export, pfblockerng
@@ -47,3 +47,8 @@ Cron daemon:          running (/usr/sbin/cron -s)
   see `known-gotchas.md`.
 - If the Web UI is HTTP-only, all helper scripts must use `http://`.
 - Record which DDNS section (`dyndnses` vs `dnsupdates`) each client lives in.
+- An internal SMTP relay host exists on the LAN but currently has **no SMTP
+  service listening** (host up, ports 25/587/465 closed), so notification email
+  fails until it is fixed or repointed. See `smtp-notifications.md`.
+- A transient `filter_generate_dummynet_rules()` PHP error was observed during a
+  config apply and self-recovered. See `known-gotchas.md`.

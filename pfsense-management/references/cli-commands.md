@@ -74,6 +74,22 @@ nslookup <domain>
 tcpdump -i <iface> -n port <port>   # Packet capture
 ```
 
+## System health review (read-only)
+
+Quick triage of overall appliance health:
+
+```bash
+uptime                                        # load + uptime
+df -h / /var /cf                              # disk (ZFS datasets)
+ps ax -o comm,args | grep -E 'cron|sshd|unbound|dnsmasq|openvpn|ipsec' | grep -v grep
+pfctl -si | head -8                           # pf enabled? uptime?
+grep -iE 'error|fail|warn|timeout' /var/log/system.log | tail -20
+```
+
+The root filesystem is ZFS (`pfSense/ROOT/default`); check `/cf` separately.
+Baseline for "healthy": low load, near-empty disk, pf `Status: Enabled`, and no
+surge of errors in `system.log`.
+
 ## Package-specific
 
 Package CLIs vary. Check:
@@ -86,7 +102,8 @@ ls /usr/local/bin/ | grep <package>
 ## Notes
 
 - pfSense is FreeBSD-based; most standard FreeBSD/Unix tools are available.
-- `pfSsh.php` is a developer shell (tcsh-like), not a general playback
-  dispatcher in CE 2.x.
+- `pfSsh.php` is an interactive developer shell, but it also dispatches
+  playback scripts: `pfSsh.php playback <name>` runs a script from
+  `/etc/phpshellsessions/` (see `automation-playbook.md`).
 - Always quote remote commands containing `$`, `|`, `;` when invoked from
   PowerShell (single-quote the whole argument).
