@@ -80,7 +80,7 @@ This skill provides cross-platform Python scripts and native PowerShell ports fo
 1. Execute multi-language SAST using `security-scanning-security-sast` (Semgrep, Bandit for Python, ESLint Security for JS/TS, CodeQL).
 2. Scan dependencies and container images for known CVEs using `security-scanning-security-dependencies` and `secrets-management`.
 3. Evaluate infrastructure-as-code and cloud configurations with `security-scanning-security-hardening`.
-4. Inventory and audit Software Bill of Materials (SBOM) and Cryptographic Bill of Materials (CBOM) for Post-Quantum Cryptography (PQC) readiness and automated CI/CD verification using `sbom-cbom-generator`.
+4. Inventory and audit Software Bill of Materials (SBOM) and Cryptographic Bill of Materials (CBOM) for Post-Quantum Cryptography (PQC) readiness and automated CI/CD verification using `jsoehner/jsi-bom-actions` (via `.github/workflows/sbom-cbom.yml` / `repo-governance-orchestrator`).
 
 ### Phase 5: GitHub Security Governance & CI/CD Setup
 1. **GitHub Actions Security Workflows**: Deploy [security-governance.yml](file:///Users/jsoehner/.gemini/config/skills/security-governance-orchestrator/templates/security-governance.yml) into `.github/workflows/` (using patterns from `github-actions-templates`). Configure SARIF upload (`github/codeql-action/upload-sarif`) into the GitHub Security tab.

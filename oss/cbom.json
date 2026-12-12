@@ -134,7 +134,569 @@
       }
     ]
   },
-  "components": [],
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "name": "SHA-256",
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "executionEnvironment": "software-plain-ram"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "gatekeeper/app/storage.py:18",
+            "snippet": "sha256: str"
+          },
+          {
+            "location": "gatekeeper/app/storage.py:59",
+            "snippet": "\"\"\"Compute SHA-256, SHA-384, and SHA-512 hex digests for a file.\"\"\""
+          },
+          {
+            "location": "gatekeeper/app/storage.py:60",
+            "snippet": "h256 = hashlib.sha256()"
+          },
+          {
+            "location": "gatekeeper/app/storage.py:69",
+            "snippet": "sha256=h256.hexdigest(),"
+          },
+          {
+            "location": "gatekeeper/app/storage.py:82",
+            "snippet": "\"\"\"Atomically promote a scanned & signed artifact and its .asc/.mldsa65/.sha256/.sha384/.sha512 files.\"\"\""
+          },
+          {
+            "location": "gatekeeper/app/storage.py:99",
+            "snippet": "dest_file.with_name(f\"{dest_file.name}.sha256\").write_text("
+          },
+          {
+            "location": "gatekeeper/app/storage.py:100",
+            "snippet": "f\"{digests.sha256}\\n\", encoding=\"utf-8\""
+          },
+          {
+            "location": "gatekeeper/app/storage.py:120",
+            "snippet": "\"\"\"Generate a PEP 503 Simple Repository HTML page with SHA-256 hashes, GPG, and PQC metadata.\"\"\""
+          },
+          {
+            "location": "gatekeeper/app/storage.py:127",
+            "snippet": "if entry.name.endswith((\".asc\", \".mldsa65\", \".sha256\", \".sha384\", \".sha512\", \".html\")):"
+          },
+          {
+            "location": "gatekeeper/app/storage.py:130",
+            "snippet": "sha256_path = entry.with_name(f\"{entry.name}.sha256\")"
+          },
+          {
+            "location": "gatekeeper/app/storage.py:138",
+            "snippet": "href = f\"/pypi/trusted/packages/{safe_pkg}/{safe_fname}#sha256={sha256_val}\""
+          },
+          {
+            "location": "gatekeeper/app/signer.py:72",
+            "snippet": "fp_sha256 = hashlib.sha256(pk).hexdigest()"
+          },
+          {
+            "location": "gatekeeper/app/signer.py:74",
+            "snippet": "fingerprint_file.write_text(f\"SHA256:{fp_sha256}\\nSHA384:{fp_sha384}\\n\", encoding=\"utf-8\")"
+          },
+          {
+            "location": "gatekeeper/app/signer.py:245",
+            "snippet": "sha256: str,"
+          },
+          {
+            "location": "gatekeeper/app/signer.py:259",
+            "snippet": "\"sha256\": sha256,"
+          },
+          {
+            "location": "gatekeeper/app/signer.py:269",
+            "snippet": "f\"{ecosystem}:{artifact_rel_path}:{sha256}:{sha384}\".encode(\"utf-8\"),"
+          },
+          {
+            "location": "gatekeeper/app/signer.py:270",
+            "snippet": "hashlib.sha384 if sha384 else hashlib.sha256,"
+          },
+          {
+            "location": "gatekeeper/app/main.py:157",
+            "snippet": "sha256=digests.sha256,"
+          },
+          {
+            "location": "gatekeeper/app/main.py:302",
+            "snippet": "for suffix in (\".asc\", \".mldsa65\", \".sha256\", \".sha384\", \".sha512\"):"
+          },
+          {
+            "location": "gatekeeper/app/main.py:327",
+            "snippet": "sha256_file = base_file.with_name(f\"{base_file.name}.sha256\")"
+          },
+          {
+            "location": "gatekeeper/app/main.py:332",
+            "snippet": "if reference.endswith((\".asc\", \".mldsa65\", \".sha256\", \".sha384\", \".sha512\")):"
+          },
+          {
+            "location": "gatekeeper/app/main.py:340",
+            "snippet": "\"Docker-Content-Digest\": f\"sha256:{digest_val}\","
+          },
+          {
+            "location": "gatekeeper/app/main.py:371",
+            "snippet": "sha256 = ("
+          },
+          {
+            "location": "gatekeeper/app/main.py:372",
+            "snippet": "manifest_file.with_name(f\"{manifest_file.name}.sha256\")"
+          },
+          {
+            "location": "gatekeeper/app/main.py:380",
+            "snippet": "\"sha256\": sha256,"
+          },
+          {
+            "location": "gatekeeper/app/main.py:391",
+            "snippet": "sha256 = ("
+          },
+          {
+            "location": "gatekeeper/app/main.py:392",
+            "snippet": "artifact_file.with_name(f\"{artifact_file.name}.sha256\")"
+          },
+          {
+            "location": "gatekeeper/app/main.py:401",
+            "snippet": "\"sha256\": sha256,"
+          },
+          {
+            "location": "gatekeeper/app/main.py:495",
+            "snippet": "\"\"\"Return SHA-256 and SHA-384 fingerprints for the ML-DSA-65 Public Key.\"\"\""
+          },
+          {
+            "location": "gatekeeper/app/main.py:576",
+            "snippet": "for suffix in (\".asc\", \".mldsa65\", \".sha256\", \".sha384\", \".sha512\"):"
+          },
+          {
+            "location": "gatekeeper/app/main.py:624",
+            "snippet": "\"\"\"Serve only GPG-signed Python wheels/sdists and their .asc/.sha256/.sha512 files.\"\"\""
+          },
+          {
+            "location": "gatekeeper/app/main.py:633",
+            "snippet": "for suffix in (\".asc\", \".mldsa65\", \".sha256\", \".sha384\", \".sha512\"):"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "name": "SHA-512",
+          "primitive": "hash",
+          "parameterSetIdentifier": "512",
+          "executionEnvironment": "software-plain-ram"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "gatekeeper/app/storage.py:19",
+            "snippet": "sha512: str"
+          },
+          {
+            "location": "gatekeeper/app/storage.py:59",
+            "snippet": "\"\"\"Compute SHA-256, SHA-384, and SHA-512 hex digests for a file.\"\"\""
+          },
+          {
+            "location": "gatekeeper/app/storage.py:62",
+            "snippet": "h512 = hashlib.sha512()"
+          },
+          {
+            "location": "gatekeeper/app/storage.py:70",
+            "snippet": "sha512=h512.hexdigest(),"
+          },
+          {
+            "location": "gatekeeper/app/storage.py:82",
+            "snippet": "\"\"\"Atomically promote a scanned & signed artifact and its .asc/.mldsa65/.sha256/.sha384/.sha512 files.\"\"\""
+          },
+          {
+            "location": "gatekeeper/app/storage.py:106",
+            "snippet": "dest_file.with_name(f\"{dest_file.name}.sha512\").write_text("
+          },
+          {
+            "location": "gatekeeper/app/storage.py:107",
+            "snippet": "f\"{digests.sha512}\\n\", encoding=\"utf-8\""
+          },
+          {
+            "location": "gatekeeper/app/storage.py:127",
+            "snippet": "if entry.name.endswith((\".asc\", \".mldsa65\", \".sha256\", \".sha384\", \".sha512\", \".html\")):"
+          },
+          {
+            "location": "gatekeeper/app/signer.py:246",
+            "snippet": "sha512: str,"
+          },
+          {
+            "location": "gatekeeper/app/signer.py:261",
+            "snippet": "\"sha512\": sha512,"
+          },
+          {
+            "location": "gatekeeper/app/main.py:159",
+            "snippet": "sha512=digests.sha512,"
+          },
+          {
+            "location": "gatekeeper/app/main.py:302",
+            "snippet": "for suffix in (\".asc\", \".mldsa65\", \".sha256\", \".sha384\", \".sha512\"):"
+          },
+          {
+            "location": "gatekeeper/app/main.py:332",
+            "snippet": "if reference.endswith((\".asc\", \".mldsa65\", \".sha256\", \".sha384\", \".sha512\")):"
+          },
+          {
+            "location": "gatekeeper/app/main.py:576",
+            "snippet": "for suffix in (\".asc\", \".mldsa65\", \".sha256\", \".sha384\", \".sha512\"):"
+          },
+          {
+            "location": "gatekeeper/app/main.py:624",
+            "snippet": "\"\"\"Serve only GPG-signed Python wheels/sdists and their .asc/.sha256/.sha512 files.\"\"\""
+          },
+          {
+            "location": "gatekeeper/app/main.py:633",
+            "snippet": "for suffix in (\".asc\", \".mldsa65\", \".sha256\", \".sha384\", \".sha512\"):"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "SHA-384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "name": "SHA-384",
+          "primitive": "hash",
+          "parameterSetIdentifier": "384",
+          "executionEnvironment": "software-plain-ram"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "gatekeeper/app/storage.py:20",
+            "snippet": "sha384: str = \"\""
+          },
+          {
+            "location": "gatekeeper/app/storage.py:59",
+            "snippet": "\"\"\"Compute SHA-256, SHA-384, and SHA-512 hex digests for a file.\"\"\""
+          },
+          {
+            "location": "gatekeeper/app/storage.py:61",
+            "snippet": "h384 = hashlib.sha384()"
+          },
+          {
+            "location": "gatekeeper/app/storage.py:71",
+            "snippet": "sha384=h384.hexdigest(),"
+          },
+          {
+            "location": "gatekeeper/app/storage.py:82",
+            "snippet": "\"\"\"Atomically promote a scanned & signed artifact and its .asc/.mldsa65/.sha256/.sha384/.sha512 files.\"\"\""
+          },
+          {
+            "location": "gatekeeper/app/storage.py:102",
+            "snippet": "if digests.sha384:"
+          },
+          {
+            "location": "gatekeeper/app/storage.py:103",
+            "snippet": "dest_file.with_name(f\"{dest_file.name}.sha384\").write_text("
+          },
+          {
+            "location": "gatekeeper/app/storage.py:104",
+            "snippet": "f\"{digests.sha384}\\n\", encoding=\"utf-8\""
+          },
+          {
+            "location": "gatekeeper/app/storage.py:127",
+            "snippet": "if entry.name.endswith((\".asc\", \".mldsa65\", \".sha256\", \".sha384\", \".sha512\", \".html\")):"
+          },
+          {
+            "location": "gatekeeper/app/signer.py:73",
+            "snippet": "fp_sha384 = hashlib.sha384(pk).hexdigest()"
+          },
+          {
+            "location": "gatekeeper/app/signer.py:250",
+            "snippet": "sha384: str = \"\","
+          },
+          {
+            "location": "gatekeeper/app/signer.py:260",
+            "snippet": "\"sha384\": sha384,"
+          },
+          {
+            "location": "gatekeeper/app/signer.py:269",
+            "snippet": "f\"{ecosystem}:{artifact_rel_path}:{sha256}:{sha384}\".encode(\"utf-8\"),"
+          },
+          {
+            "location": "gatekeeper/app/signer.py:270",
+            "snippet": "hashlib.sha384 if sha384 else hashlib.sha256,"
+          },
+          {
+            "location": "gatekeeper/app/main.py:158",
+            "snippet": "sha384=digests.sha384,"
+          },
+          {
+            "location": "gatekeeper/app/main.py:302",
+            "snippet": "for suffix in (\".asc\", \".mldsa65\", \".sha256\", \".sha384\", \".sha512\"):"
+          },
+          {
+            "location": "gatekeeper/app/main.py:332",
+            "snippet": "if reference.endswith((\".asc\", \".mldsa65\", \".sha256\", \".sha384\", \".sha512\")):"
+          },
+          {
+            "location": "gatekeeper/app/main.py:495",
+            "snippet": "\"\"\"Return SHA-256 and SHA-384 fingerprints for the ML-DSA-65 Public Key.\"\"\""
+          },
+          {
+            "location": "gatekeeper/app/main.py:576",
+            "snippet": "for suffix in (\".asc\", \".mldsa65\", \".sha256\", \".sha384\", \".sha512\"):"
+          },
+          {
+            "location": "gatekeeper/app/main.py:633",
+            "snippet": "for suffix in (\".asc\", \".mldsa65\", \".sha256\", \".sha384\", \".sha512\"):"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ML-DSA-65",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "name": "ML-DSA-65",
+          "primitive": "signature",
+          "parameterSetIdentifier": "N/A",
+          "executionEnvironment": "software-plain-ram"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "gatekeeper/app/storage.py:82",
+            "snippet": "\"\"\"Atomically promote a scanned & signed artifact and its .asc/.mldsa65/.sha256/.sha384/.sha512 files.\"\"\""
+          },
+          {
+            "location": "gatekeeper/app/storage.py:87",
+            "snippet": "tmp_pqc = dest_file.with_name(f\".{dest_file.name}.mldsa65.tmp.{pid}\") if pqc_sig_file and pqc_sig_file.exists() else Non"
+          },
+          {
+            "location": "gatekeeper/app/storage.py:97",
+            "snippet": "os.replace(tmp_pqc, dest_file.with_name(f\"{dest_file.name}.mldsa65\"))"
+          },
+          {
+            "location": "gatekeeper/app/storage.py:127",
+            "snippet": "if entry.name.endswith((\".asc\", \".mldsa65\", \".sha256\", \".sha384\", \".sha512\", \".html\")):"
+          },
+          {
+            "location": "gatekeeper/app/storage.py:134",
+            "snippet": "mldsa_path = entry.with_name(f\"{entry.name}.mldsa65\")"
+          },
+          {
+            "location": "gatekeeper/app/signer.py:1",
+            "snippet": "\"\"\"Cryptographic Signing Engine (GPG detached .asc signatures, NIST FIPS 204 ML-DSA-65 PQC, and Provenance Audit Log).\"\""
+          },
+          {
+            "location": "gatekeeper/app/signer.py:13",
+            "snippet": "from dilithium_py.dilithium import Dilithium3  # NIST FIPS 204 ML-DSA-65"
+          },
+          {
+            "location": "gatekeeper/app/signer.py:21",
+            "snippet": "\"\"\"Format raw ML-DSA-65 public key bytes into ASCII-armored block.\"\"\""
+          },
+          {
+            "location": "gatekeeper/app/signer.py:24",
+            "snippet": "return \"-----BEGIN ML-DSA-65 PUBLIC KEY-----\\n\" + \"\\n\".join(lines) + \"\\n-----END ML-DSA-65 PUBLIC KEY-----\\n\""
+          },
+          {
+            "location": "gatekeeper/app/signer.py:28",
+            "snippet": "\"\"\"Format raw ML-DSA-65 detached signature bytes into ASCII-armored block.\"\"\""
+          },
+          {
+            "location": "gatekeeper/app/signer.py:31",
+            "snippet": "return \"-----BEGIN ML-DSA-65 SIGNATURE-----\\n\" + \"\\n\".join(lines) + \"\\n-----END ML-DSA-65 SIGNATURE-----\\n\""
+          },
+          {
+            "location": "gatekeeper/app/signer.py:35",
+            "snippet": "\"\"\"Extract raw binary bytes from ASCII-armored or raw ML-DSA key/signature.\"\"\""
+          },
+          {
+            "location": "gatekeeper/app/signer.py:55",
+            "snippet": "\"\"\"Ensure an ML-DSA-65 (NIST FIPS 204) keypair exists and export trusted-oss-mldsa65.pub.\"\"\""
+          },
+          {
+            "location": "gatekeeper/app/signer.py:60",
+            "snippet": "privkey_file = mldsa_keys_dir / \"trusted-oss-mldsa65.key\""
+          },
+          {
+            "location": "gatekeeper/app/signer.py:61",
+            "snippet": "pubkey_file = public_keys_dir / \"trusted-oss-mldsa65.pub\""
+          },
+          {
+            "location": "gatekeeper/app/signer.py:62",
+            "snippet": "fingerprint_file = public_keys_dir / \"trusted-oss-mldsa65.fingerprint\""
+          },
+          {
+            "location": "gatekeeper/app/signer.py:65",
+            "snippet": "pk, sk = Dilithium3.keygen()"
+          },
+          {
+            "location": "gatekeeper/app/signer.py:83",
+            "snippet": "\"\"\"Create a detached ASCII-armored ML-DSA-65 signature (.mldsa65) and verify it before returning.\"\"\""
+          },
+          {
+            "location": "gatekeeper/app/signer.py:84",
+            "snippet": "sig_path = artifact_path.with_name(f\"{artifact_path.name}.mldsa65\")"
+          },
+          {
+            "location": "gatekeeper/app/signer.py:89",
+            "snippet": "raise SigningError(f\"ML-DSA-65 private key not found at {privkey_path}\")"
+          },
+          {
+            "location": "gatekeeper/app/signer.py:95",
+            "snippet": "raw_sig = Dilithium3.sign(sk, data)"
+          },
+          {
+            "location": "gatekeeper/app/signer.py:97",
+            "snippet": "raise SigningError(f\"ML-DSA-65 signing failed for {artifact_path.name}: {exc}\") from exc"
+          },
+          {
+            "location": "gatekeeper/app/signer.py:111",
+            "snippet": "\"\"\"Verify that artifact_path has a valid detached ML-DSA-65 signature in sig_path.\"\"\""
+          },
+          {
+            "location": "gatekeeper/app/signer.py:119",
+            "snippet": "return bool(Dilithium3.verify(pk, data, sig))"
+          },
+          {
+            "location": "gatekeeper/app/main.py:90",
+            "snippet": "\"and NIST FIPS 204 ML-DSA-65 Post-Quantum Cryptography dual-signing.\""
+          },
+          {
+            "location": "gatekeeper/app/main.py:105",
+            "snippet": "\"\"\"Execute the Quarantine -> ClamAV -> CVE -> GPG + ML-DSA-65 Dual Sign -> Trusted Promotion pipeline.\"\"\""
+          },
+          {
+            "location": "gatekeeper/app/main.py:163",
+            "snippet": "signature_file_mldsa=f\"{artifact_rel_path}.mldsa65\" if settings.pqc_signing_enabled else \"\","
+          },
+          {
+            "location": "gatekeeper/app/main.py:302",
+            "snippet": "for suffix in (\".asc\", \".mldsa65\", \".sha256\", \".sha384\", \".sha512\"):"
+          },
+          {
+            "location": "gatekeeper/app/main.py:315",
+            "snippet": "if requested_file.name.endswith(\".mldsa65\") and settings.pqc_signing_enabled:"
+          },
+          {
+            "location": "gatekeeper/app/main.py:319",
+            "snippet": "detail=\"Integrity violation: OCI manifest lacks a valid Trusted OSS ML-DSA-65 PQC signature\","
+          },
+          {
+            "location": "gatekeeper/app/main.py:332",
+            "snippet": "if reference.endswith((\".asc\", \".mldsa65\", \".sha256\", \".sha384\", \".sha512\")):"
+          },
+          {
+            "location": "gatekeeper/app/main.py:480",
+            "snippet": "@app.get(\"/keys/trusted-oss-mldsa65.pub\", response_class=PlainTextResponse)"
+          },
+          {
+            "location": "gatekeeper/app/main.py:484",
+            "snippet": "\"\"\"Return the ASCII-armored Trusted OSS NIST FIPS 204 ML-DSA-65 Public Key.\"\"\""
+          },
+          {
+            "location": "gatekeeper/app/main.py:487",
+            "snippet": "raise HTTPException(status_code=404, detail=\"ML-DSA-65 public key not initialized\")"
+          },
+          {
+            "location": "gatekeeper/app/main.py:491",
+            "snippet": "@app.get(\"/keys/trusted-oss-mldsa65.fingerprint\", response_class=PlainTextResponse)"
+          },
+          {
+            "location": "gatekeeper/app/main.py:495",
+            "snippet": "\"\"\"Return SHA-256 and SHA-384 fingerprints for the ML-DSA-65 Public Key.\"\"\""
+          },
+          {
+            "location": "gatekeeper/app/main.py:497",
+            "snippet": "fp_file = settings.public_keys_dir / \"trusted-oss-mldsa65.fingerprint\""
+          },
+          {
+            "location": "gatekeeper/app/main.py:499",
+            "snippet": "raise HTTPException(status_code=404, detail=\"ML-DSA-65 fingerprint not initialized\")"
+          },
+          {
+            "location": "gatekeeper/app/main.py:576",
+            "snippet": "for suffix in (\".asc\", \".mldsa65\", \".sha256\", \".sha384\", \".sha512\"):"
+          },
+          {
+            "location": "gatekeeper/app/main.py:588",
+            "snippet": "if requested_file.name.endswith(\".mldsa65\") and settings.pqc_signing_enabled:"
+          },
+          {
+            "location": "gatekeeper/app/main.py:592",
+            "snippet": "detail=\"Integrity violation: artifact lacks a valid Trusted OSS ML-DSA-65 PQC signature\","
+          },
+          {
+            "location": "gatekeeper/app/main.py:633",
+            "snippet": "for suffix in (\".asc\", \".mldsa65\", \".sha256\", \".sha384\", \".sha512\"):"
+          },
+          {
+            "location": "gatekeeper/app/main.py:670",
+            "snippet": "if requested_file.name.endswith(\".mldsa65\") and settings.pqc_signing_enabled:"
+          },
+          {
+            "location": "gatekeeper/app/main.py:674",
+            "snippet": "detail=\"Integrity violation: Python package lacks a valid Trusted OSS ML-DSA-65 PQC signature\","
+          },
+          {
+            "location": "gatekeeper/app/config.py:77",
+            "snippet": "return self.oss_data_root / \"keys\" / \"mldsa\""
+          },
+          {
+            "location": "gatekeeper/app/config.py:81",
+            "snippet": "return self.mldsa_keys_dir / \"trusted-oss-mldsa65.key\""
+          },
+          {
+            "location": "gatekeeper/app/config.py:85",
+            "snippet": "return self.public_keys_dir / \"trusted-oss-mldsa65.pub\""
+          },
+          {
+            "location": "client-templates/pqc-verify.py:60",
+            "snippet": "from dilithium_py.dilithium import Dilithium3"
+          },
+          {
+            "location": "client-templates/pqc-verify.py:63",
+            "snippet": "\"Error: dilithium-py not installed. Install via: pip install dilithium-py\","
+          },
+          {
+            "location": "client-templates/pqc-verify.py:73",
+            "snippet": "if Dilithium3.verify(pk, data, sig):"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "name": "RSA-2048",
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048",
+          "executionEnvironment": "software-plain-ram"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "gatekeeper/app/signer.py:147",
+            "snippet": "\"Key-Type: RSA\\n\""
+          }
+        ]
+      }
+    }
+  ],
   "services": [],
   "dependencies": [
     {

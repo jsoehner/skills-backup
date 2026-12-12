@@ -124,4 +124,4 @@ Scans all skills in the repository, parses their frontmatter (`SKILL.md`), and u
 
 > [!TIP]
 > **Pro Tip for Active Iteration**:
-> Always verify status and run tests locally before saving changes back to the repo. Pin action versions to explicit 40-character commit SHAs in workflows (as described in [github_actions_node24](config-skills/github_actions_node24/SKILL.md)) to avoid security warnings.
+> Always verify status and run tests locally before saving changes back to the repo. Pin action versions to explicit 40-character commit SHAs in workflows (as described in [github-actions-node24](github-actions-node24/SKILL.md)) to avoid security warnings.
