@@ -105,6 +105,18 @@ def run_gate(spec_path: str, pptx_path: str, theme_override: str = "") -> Tuple[
         if len(sp) > 280:
             warnings.append(f"Slide {idx}: small_print ({len(sp)} chars) may exceed 2 lines; tighten phrasing.")
 
+        # Kimi-inspired 5-second rule density check (body word budget excluding speaker_notes & small_print)
+        body_words = sum(
+            len(s.split())
+            for k, v in slide.items()
+            if k not in ("speaker_notes", "small_print", "references", "image", "layout", "theme", "background", "font")
+            for s in _extract_strings(v)
+        )
+        if body_words > 185:
+            warnings.append(
+                f"Slide {idx}: high density ({body_words} body words > 185). Consider splitting or offloading detail to speaker_notes."
+            )
+
         slide_refs = {**deck_refs, **(slide.get("references", {}) or {})}
         texts = _extract_strings(slide)
         for text in texts:

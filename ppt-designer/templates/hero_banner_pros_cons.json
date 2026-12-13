@@ -1,0 +1,40 @@
+{
+  "title": "Panoramic Hero + Pros & Cons Trade-Off Infographic",
+  "theme": "dark-cyber",
+  "footer_brand": "Architecture Trade-Off Brief",
+  "references": {
+    "1": {"label": "Local Inference Benchmark", "url": "https://example.com/benchmark"}
+  },
+  "slides": [
+    {
+      "layout": "hero_banner_pros_cons",
+      "kicker": "HARDWARE & DEPLOYMENT TRADE-OFF ANALYSIS",
+      "title": "Local eGPU inference preserves data privacy while capping model scale[^1]",
+      "image": "path/to/panoramic_hero.jpg",
+      "hero_overlay": "Thunderbolt 4 eGPU Connectivity",
+      "left_panel": {
+        "title": "Benefits Over Cloud Frontier Models",
+        "items": [
+          {"icon": "lock", "title": "Data Privacy & Ownership", "body": "Sensitive telemetry never leaves local hardware."},
+          {"icon": "dollar", "title": "Lower Long-Term Cost", "body": "Zero recurring API token fees after CapEx[^1]."},
+          {"icon": "gear", "title": "Full Control", "body": "Fine-tune weights & quantization freely."},
+          {"icon": "zap", "title": "Offline Independence", "body": "Runs deterministically with zero WAN dependency."}
+        ]
+      },
+      "right_panel": {
+        "title": "Caveats of Self-Hosted Hardware",
+        "items": [
+          {"icon": "alert", "title": "High Upfront CapEx", "body": "Enclosure + high-VRAM GPU requires upfront spend."},
+          {"icon": "cpu", "title": "VRAM Caps Model Size", "body": "24GB VRAM limits frontier parameter counts[^1]."},
+          {"icon": "server", "title": "Limited Scaling", "body": "Single-node throughput trails elastic cloud clusters."},
+          {"icon": "clock", "title": "Maintenance Overhead", "body": "Requires driver, CUDA & runtime patching."}
+        ]
+      },
+      "impact_bar": {
+        "label": "INFERENCE IMPACT",
+        "text": "**Limited VRAM**: Smaller quantized models with faster local latency  ·  **High VRAM**: Larger reasoning models with higher accuracy[^1]."
+      },
+      "small_print": "Measured on Thunderbolt 4 (40 Gbps) external enclosure with 24GB VRAM GPU using 4-bit GGUF quantization[^1]."
+    }
+  ]
+}

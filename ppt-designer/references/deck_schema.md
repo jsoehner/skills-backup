@@ -341,6 +341,10 @@ Ideal for security threat models, pentest briefings, and executive go/no-go gate
   },
   "image": "path/to/bespoke_hero.jpg",
   "image_caption": "Visual perimeter showing verified vs. open inspection surfaces.",
+  "hero_pills": [
+    {"icon": "shield", "value": "TLS 1.3", "label": "Direct Portal Auth"},
+    {"icon": "alert", "value": "Top 5", "label": "Pentest Gates"}
+  ],
   "decision": {
     "label": "THE REAL DECISION",
     "text": "**Recommended Default**: Concrete decision path for stakeholders[^2]."
@@ -363,6 +367,10 @@ Ideal for deep technical, cryptography, and architecture one-pagers (pairs best 
   "image": "path/to/bespoke_hero.jpg",
   "hero_badge": {"metric": "73%", "label": "Production Traffic"},
   "image_caption": "Visual metaphor caption[^2].",
+  "hero_pills": [
+    {"icon": "lock", "value": "Mar '27", "label": "Chrome P-256 Cutoff"},
+    {"icon": "clock", "value": "2030/35", "label": "NIST IR 8547"}
+  ],
   "insight_cards": [
     {"icon": "zap", "title": "1. Key Technical Shift", "body": "Crisp operational takeaway[^1]."}
   ],

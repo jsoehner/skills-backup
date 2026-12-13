@@ -18,6 +18,38 @@ def hex_to_rgba(hex_color: str, alpha: int = 255) -> Tuple[int, int, int, int]:
     return (r, g, b, alpha)
 
 
+def render_gradient_bg(
+    top_hex: str,
+    bottom_hex: str,
+    glow_hex: Optional[str] = None,
+    glow_strength: float = 0.14,
+    width: int = 1280,
+    height: int = 720,
+) -> io.BytesIO:
+    """Render a silky atmospheric diagonal gradient with an optional subtle radial accent glow."""
+    import numpy as np
+
+    c1 = np.array(hex_to_rgba(top_hex)[:3], dtype=np.float32)
+    c2 = np.array(hex_to_rgba(bottom_hex)[:3], dtype=np.float32)
+
+    y = np.linspace(0.0, 1.0, height, dtype=np.float32)[:, None]
+    x = np.linspace(0.0, 1.0, width, dtype=np.float32)[None, :]
+    t = 0.65 * y + 0.35 * x
+    arr = c1 * (1.0 - t[:, :, None]) + c2 * t[:, :, None]
+
+    if glow_hex:
+        cg = np.array(hex_to_rgba(glow_hex)[:3], dtype=np.float32)
+        dist2 = ((x - 0.82) ** 2) * 1.4 + ((y - 0.18) ** 2) * 2.2
+        glow = np.exp(-dist2 * 3.2) * glow_strength
+        arr = arr * (1.0 - glow[:, :, None]) + cg * glow[:, :, None]
+
+    img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), mode="RGB")
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    buf.seek(0)
+    return buf
+
+
 def render_icon_png(
     icon_name: str,
     fg_hex: str = "#FFFFFF",
@@ -263,15 +295,32 @@ def prepare_aspect_image(
     target_h_in: float,
     dpi: int = 180,
     radius_px: int = 18,
+    pad_bg_hex: Optional[str] = None,
 ) -> Optional[io.BytesIO]:
-    """Center-crop and resize a local image to exact aspect ratio with optional rounded corners."""
+    """Fit a local image cleanly to target dimensions with rounded corners.
+    Automatically switches from center-crop to aspect-preserving contain if cropping
+    would clip >40% of the source subject (aspect ratio mismatch > 1.75x)."""
     if not image_path or not os.path.isfile(image_path):
         return None
     target_w = max(64, int(target_w_in * dpi))
     target_h = max(64, int(target_h_in * dpi))
     with Image.open(image_path) as im:
         im = ImageOps.exif_transpose(im).convert("RGBA")
-        fitted = ImageOps.fit(im, (target_w, target_h), method=Image.Resampling.LANCZOS)
+        src_ar = im.width / max(1, im.height)
+        tgt_ar = target_w / max(1, target_h)
+        mismatch = max(src_ar / tgt_ar, tgt_ar / src_ar)
+
+        if mismatch > 1.75:
+            # Preserve the entire illustration instead of brutally slicing off the subject
+            contained = ImageOps.contain(im, (target_w, target_h), method=Image.Resampling.LANCZOS)
+            bg_rgba = hex_to_rgba(pad_bg_hex, 255) if pad_bg_hex else (0, 0, 0, 0)
+            fitted = Image.new("RGBA", (target_w, target_h), bg_rgba)
+            ox = (target_w - contained.width) // 2
+            oy = (target_h - contained.height) // 2
+            fitted.paste(contained, (ox, oy), contained)
+        else:
+            fitted = ImageOps.fit(im, (target_w, target_h), method=Image.Resampling.LANCZOS)
+
         if radius_px > 0:
             mask = Image.new("L", (target_w, target_h), 0)
             mdraw = ImageDraw.Draw(mask)

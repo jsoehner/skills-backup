@@ -21,6 +21,10 @@
       "image": "path/to/bespoke_hero_visual.png",
       "hero_badge": {"metric": "73%", "label": "Production Adoption"},
       "image_caption": "Visual metaphor illustrating core architectural transition[^2].",
+      "hero_pills": [
+        {"icon": "shield", "value": "FIPS 203/4", "label": "ML-KEM & ML-DSA"},
+        {"icon": "clock", "value": "2030 / 2035", "label": "Deprecation Horizon"}
+      ],
       "insight_cards": [
         {
           "icon": "zap",

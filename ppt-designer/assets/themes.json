@@ -23,8 +23,8 @@
       "chart_series": ["#0F2942", "#0284C7", "#D97706", "#059669", "#6366F1", "#64748B"]
     },
     "fonts": {
-      "heading": "Calibri",
-      "body": "Calibri",
+      "heading": "Open Sans",
+      "body": "Open Sans",
       "mono": "Consolas"
     }
   },
@@ -52,8 +52,8 @@
       "chart_series": ["#1E293B", "#2563EB", "#0D9488", "#F59E0B", "#7C3AED", "#94A3B8"]
     },
     "fonts": {
-      "heading": "Arial",
-      "body": "Arial",
+      "heading": "Open Sans",
+      "body": "Open Sans",
       "mono": "Courier New"
     }
   },
@@ -255,9 +255,9 @@
       "chart_series": ["#06B6D4", "#10B981", "#F59E0B", "#8B5CF6", "#F43F5E", "#38BDF8"]
     },
     "fonts": {
-      "heading": "Trebuchet MS",
-      "body": "Calibri",
-      "mono": "Consolas"
+      "heading": "Open Sans",
+      "body": "Open Sans",
+      "mono": "Adwaita Mono"
     }
   },
   "threat-obsidian": {
@@ -288,9 +288,9 @@
       "chart_series": ["#10B981", "#F59E0B", "#38BDF8", "#EF4444", "#A78BFA", "#94A3B8"]
     },
     "fonts": {
-      "heading": "Arial",
-      "body": "Calibri",
-      "mono": "Consolas"
+      "heading": "Open Sans",
+      "body": "Open Sans",
+      "mono": "Adwaita Mono"
     }
   },
   "editorial-crimson": {
@@ -323,6 +323,99 @@
     "fonts": {
       "heading": "Trebuchet MS",
       "body": "Calibri",
+      "mono": "Consolas"
+    }
+  },
+  "pastel-studio": {
+    "name": "Pastel Studio (SlidesPilot Inspired)",
+    "description": "Airy pure-white canvas with borderless soft-pastel elevation (sky, mint, warm cream, lavender) and crisp two-tone cobalt titles.",
+    "mode": "light",
+    "colors": {
+      "bg": "#FFFFFF",
+      "surface": "#F8FAFC",
+      "surface_alt": "#EFF6FF",
+      "primary": "#0F172A",
+      "secondary": "#334155",
+      "accent": "#2563EB",
+      "accent_alt": "#059669",
+      "text": "#1E293B",
+      "text_muted": "#475569",
+      "small_print": "#64748B",
+      "border": "#E2E8F0",
+      "cover_bg": "#FFFFFF",
+      "cover_text": "#0F172A",
+      "positive": "#059669",
+      "warning": "#D97706",
+      "negative": "#DC2626",
+      "pastel_tints": ["#EFF6FF", "#ECFDF5", "#FFFBEB", "#F5F3FF", "#FEF2F2"],
+      "pastel_accents": ["#2563EB", "#059669", "#D97706", "#7C3AED", "#DC2626"],
+      "chart_series": ["#2563EB", "#059669", "#D97706", "#7C3AED", "#DC2626", "#0891B2"]
+    },
+    "fonts": {
+      "heading": "Open Sans",
+      "body": "Open Sans",
+      "mono": "Adwaita Mono"
+    }
+  },
+  "scotia-executive": {
+    "name": "Scotia Executive",
+    "description": "Corporate Scotia-ready executive theme with Scotia typography, crisp white/warm-mist canvas, Scotia red accent, and deep slate ink.",
+    "mode": "light",
+    "colors": {
+      "bg": "#FFFFFF",
+      "surface": "#F8FAFC",
+      "surface_alt": "#FEF2F2",
+      "primary": "#111827",
+      "secondary": "#334155",
+      "accent": "#EC111A",
+      "accent_alt": "#0F766E",
+      "text": "#1E293B",
+      "text_muted": "#475569",
+      "small_print": "#64748B",
+      "border": "#E2E8F0",
+      "cover_bg": "#111827",
+      "cover_text": "#FFFFFF",
+      "positive": "#059669",
+      "warning": "#D97706",
+      "negative": "#EC111A",
+      "pastel_tints": ["#FEF2F2", "#EFF6FF", "#ECFDF5", "#FFFBEB", "#F5F3FF"],
+      "pastel_accents": ["#EC111A", "#2563EB", "#059669", "#D97706", "#7C3AED"],
+      "chart_series": ["#EC111A", "#111827", "#0F766E", "#2563EB", "#D97706", "#64748B"]
+    },
+    "fonts": {
+      "heading": "Scotia",
+      "body": "Scotia",
+      "mono": "Consolas"
+    }
+  },
+  "morandi-editorial": {
+    "name": "Morandi Editorial (Kimi Inspired)",
+    "description": "Ultra-calm low-saturation Morandi palette (alabaster, muted sage, dusty slate, warm clay, soft plum) for serene executive storytelling.",
+    "mode": "light",
+    "colors": {
+      "bg": "#F7F5F0",
+      "surface": "#FFFFFF",
+      "surface_alt": "#EFECE6",
+      "primary": "#2B303A",
+      "secondary": "#4A5260",
+      "accent": "#5E7B8C",
+      "accent_alt": "#B37A65",
+      "text": "#2B303A",
+      "text_muted": "#5C6370",
+      "small_print": "#7A818E",
+      "border": "#E3DED6",
+      "cover_bg": "#2B303A",
+      "cover_text": "#F7F5F0",
+      "positive": "#6E8B7E",
+      "warning": "#C2935B",
+      "negative": "#B56B6B",
+      "pastel_tints": ["#EEF2F5", "#EEF3F0", "#F7F1EB", "#F2EFF4", "#F6EFEF"],
+      "pastel_accents": ["#5E7B8C", "#6E8B7E", "#B37A65", "#867691", "#B56B6B"],
+      "chart_series": ["#5E7B8C", "#6E8B7E", "#B37A65", "#867691", "#C2935B", "#7A818E"]
+    },
+    "fonts": {
+      "heading": "Open Sans",
+      "body": "Open Sans",
       "mono": "Consolas"
     }
   }

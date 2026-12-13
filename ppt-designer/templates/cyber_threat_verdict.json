@@ -37,6 +37,10 @@
       },
       "image": "path/to/bespoke_hero_visual.png",
       "image_caption": "Visual boundary illustrating verified vs. high-risk inspection zones.",
+      "hero_pills": [
+        {"icon": "lock", "value": "Direct TLS", "label": "No Cloud Password Capture"},
+        {"icon": "alert", "value": "UMP RPC", "label": "Verify Mandatory Crypto"}
+      ],
       "decision": {
         "label": "THE REAL DECISION FOR THIS REVIEW",
         "text": "**Recommended Default**: Enforce strict on-device isolation and mandatory encryption before launch; defer optional convenience features until audited[^2]."
