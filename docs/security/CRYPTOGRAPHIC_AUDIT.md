@@ -1,21 +1,21 @@
 ## 🛡️ Cryptographic Bill of Materials (CBOM) & PQC Migration Assessment
 
-**Format**: CycloneDX (v1.6) | **First-Party Code Crypto Assets**: 2 | **Total Tracked Crypto Assets**: 5
+**Format**: CycloneDX (v1.6) | **First-Party Code Crypto Assets**: 4 | **Total Tracked Crypto Assets**: 7
 
 ### 📊 Post-Quantum Migration Scorecard
 
 | Metric | Count | Migration Status |
 |---|---|---|
-| **Post-Quantum Ready (PQC)** | **0** | 🟢 Quantum-Resistant (NIST FIPS 203/204/205) |
+| **Post-Quantum Ready (PQC)** | **2** | 🟢 Quantum-Resistant (NIST FIPS 203/204/205) |
 | **Quantum-Vulnerable (Backlog)** | **3** | 🔴 At Risk of 'Harvest Now, Decrypt Later' |
 | **Classical Symmetric / Digest** | **2** | 🟡 Classical Security (Requires AES-256 / SHA-256+) |
-| **Asymmetric PQC Migration Progress** | **0.0%** | (0 of 3 asymmetric/vulnerable primitives migrated) |
+| **Asymmetric PQC Migration Progress** | **40.0%** | (2 of 5 asymmetric/vulnerable primitives migrated) |
 
 ### 🎯 Cryptographic Supply Chain Coverage & Confidence
 
 | Evaluation Layer | Coverage / Status | Audit Confidence Assessment |
 |---|---|---|
-| **First-Party Code (`src/`, `scripts/`)** | **100% Audited** (2 Crypto Primitive(s) Inventoried across PowerShell (1), Python (1), Shell (1)) | 🟢 **HIGH** (Direct AST & SAST verified) |
+| **First-Party Code (`src/`, `scripts/`)** | **100% Audited** (4 Crypto Primitive(s) Inventoried across Configuration (2), PowerShell (1), Python (1), Shell (1)) | 🟢 **HIGH** (Direct AST & SAST verified) |
 | **Third-Party Supply Chain** | **70.8%** (17 of 24 dependencies cataloged) | 🟡 MEDIUM (Known profiles assimilated) |
 | **Overall Audit Confidence Score** | **72.0%** | 🟡 MEDIUM (7 unassimilated supply chain dependencies) |
 
@@ -23,7 +23,10 @@
 
 ### ✅ Post-Quantum Ready Assets
 
-> ⚠️ **No Post-Quantum Ready assets detected.** Immediate migration planning recommended for asymmetric key exchanges and digital signatures.
+| Component Name | Primitive | Key/Parameter Set | PQC Standard | Provenance / Location(s) |
+|---|---|---|---|---|
+| `ML-KEM-768` | kem | 768 | ML-KEM (FIPS 203) | First-Party Code (SAST/AST)<br>`ppt-designer/templates/engineering_domain_brief.json:25` |
+| `ML-DSA-65` | signature | 65 | ML-DSA (FIPS 204) | First-Party Code (SAST/AST)<br>`ppt-designer/templates/engineering_domain_brief.json:25` |
 
 ### ⚠️ Quantum-Vulnerable Assets & Remediation Plan
 
