@@ -1,0 +1,47 @@
+{
+  "title": "Security Threat Model & Verdict Template",
+  "theme": "threat-obsidian",
+  "footer_brand": "Security Architecture Review",
+  "references": {
+    "1": {"label": "Primary Security Spec", "url": "https://example.com/spec"},
+    "2": {"label": "OWASP MASVS Standard", "url": "https://mas.owasp.org/"}
+  },
+  "slides": [
+    {
+      "layout": "risk_verdict_split",
+      "kicker": "SECURITY THREAT MODEL · EXECUTIVE VERDICT",
+      "title": "Action-oriented verdict stating conditions for production approval[^1]",
+      "verdict": {
+        "status": "warning",
+        "icon": "alert",
+        "label": "VERDICT: CONDITIONAL YES — PENDING EMPIRICAL VERIFICATION",
+        "text": "Core architecture mitigates cloud credential risk[^1], but dynamic verification of client-side isolation and transport encryption is required before sign-off[^2]."
+      },
+      "left_card": {
+        "icon": "check",
+        "title": "Closed by Design / Verified Controls",
+        "bullets": [
+          "**Control 1**: Key mitigation already verified by architecture[^1]",
+          "**Control 2**: Boundary protection eliminating primary threat vector"
+        ],
+        "small_print": "Verified against architecture documentation and protocol specs."
+      },
+      "right_card": {
+        "icon": "alert",
+        "title": "Open Risks — Needs Owner & Verification",
+        "bullets": [
+          "**Gap 1**: Undocumented runtime behavior requiring dynamic test[^2]",
+          "**Gap 2**: Client-side isolation boundary requiring mobile app hardening"
+        ],
+        "small_print": "Track closure via pentest sign-off and written vendor attestation."
+      },
+      "image": "path/to/bespoke_hero_visual.png",
+      "image_caption": "Visual boundary illustrating verified vs. high-risk inspection zones.",
+      "decision": {
+        "label": "THE REAL DECISION FOR THIS REVIEW",
+        "text": "**Recommended Default**: Enforce strict on-device isolation and mandatory encryption before launch; defer optional convenience features until audited[^2]."
+      },
+      "small_print": "Evidence boundaries: Synthesized from vendor docs and OWASP MASVS/MASTG baselines[^1][^2]."
+    }
+  ]
+}

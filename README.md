@@ -207,6 +207,7 @@ Before and after deploying, verify the deployment status across your runtimes:
 - `categories/`: Dynamic markdown catalog per category.
 - `docs/`: Technical documentation and architecture records.
   - `docs/adr/`: Architecture Decision Records (ADRs) and Governance Strategy.
+  - [docs/FAQ.md](docs/FAQ.md): Frequently Asked Questions for skills, deployment, and `ppt-designer`.
 - `scripts/`:
   - `restore_skills.py`: Core restoration logic and governance sync for agent clients.
   - `catalog.py`: Skills catalog engine and status inspector.
@@ -224,12 +225,12 @@ Before and after deploying, verify the deployment status across your runtimes:
 
 ## Architecture Decisions (ADRs)
 
+- **[ADR-0018: `ppt-designer` Multi-Plane Presentation Engine, Subject-Aware Theming, and Inline Hyperlinked Footnotes](docs/adr/0018-ppt-designer-multi-plane-presentation-architecture.md)** — Introduces the self-contained `ppt-designer` skill with 11 themes, 14 native DrawingML layouts, 4 starter templates, OOXML `<a:hlink>` dark-mode contrast override, and compact per-slide hyperlinked footnotes.
 - **[ADR-0017: Export `PIP_CLIENT_CERT` mTLS Bundle and Secret Fallback Guard in `trusted-oss-github-setup` CI Template](docs/adr/0017-trusted-oss-ci-pip-mtls-client-cert-and-secret-fallback.md)** — Repositories onboarded with the `trusted-oss-github-setup` skill receive a reusable GitHub Actions step from `trusted-oss-github-setup/te...
 - **[ADR 0016: Fork Guardrail and Pre-Flight Memory Retrieval Protocol](docs/adr/0016-fork-guardrail-and-preflight-memory-protocol.md)** — Autonomous AI agent runtimes (such as Gemini CLI, Pi Agent, Claude Code, and OpenCode) frequently execute across diverse local and remote...
 - **[ADR 0015: Addition of powershell-pro Shell Skill and Harness Interop](docs/adr/0015-powershell-pro-skill-and-harness-interop.md)** — Cross-platform AI harnesses and terminal agents frequently operate in environments where PowerShell (`pwsh` or `powershell.exe`) is the d...
-- **[ADR 0014: Independent Repository for Skills Backup](docs/adr/0014-independent-repository-for-skills-backup.md)** — The `skills-backup` directory has grown into a comprehensive source of truth for all AI skills, including metadata, scripts, and categori...
 
-Browse the complete decision log (17 total ADRs) in [docs/adr/README.md](docs/adr/README.md).
+Browse the complete decision log (18 total ADRs) in [docs/adr/README.md](docs/adr/README.md).
 
 ## Contributing
 
@@ -399,13 +400,13 @@ flowchart TD
 
 ## 📚 Skill Catalog & Navigation
 
-This repository manages **495** modular AI skills across 12 primary domains.
+This repository manages **498** modular AI skills across 12 primary domains.
 
 ### Overview
 
 | Category | Skills | Quick Link |
 |---|---|---|
-| [🎨 Design, Film & Video](#-design-film-video) | **28** | [Full Doc ↗](categories/design_film_video.md) |
+| [🎨 Design, Film & Video](#-design-film-video) | **29** | [Full Doc ↗](categories/design_film_video.md) |
 | [📄 Document & Media Processing](#-document-media-processing) | **8** | [Full Doc ↗](categories/document_media_processing.md) |
 | [📓 Notion Integration](#-notion-integration) | **4** | [Full Doc ↗](categories/notion_integration.md) |
 | [🤖 AI, RAG & LLM Engineering](#-ai-llm-engineering) | **5** | [Full Doc ↗](categories/ai_llm_engineering.md) |
@@ -417,14 +418,14 @@ This repository manages **495** modular AI skills across 12 primary domains.
 | [📈 Business, Finance & Strategy](#-business-finance) | **1** | [Full Doc ↗](categories/business_finance.md) |
 | [🛠️ Development, Debugging & QA Workflows](#-development-testing) | **25** | [Full Doc ↗](categories/development_testing.md) |
 | [💬 Productivity, Research & Communication](#-productivity-comms) | **17** | [Full Doc ↗](categories/productivity_comms.md) |
-| [📦 Other User Skills](#-other-user-skills) | **18** | [Full Doc ↗](categories/other_user.md) |
+| [📦 Other User Skills](#-other-user-skills) | **20** | [Full Doc ↗](categories/other_user.md) |
 
 ---
 
 ### 🎨 Design, Film & Video
-📁 *Full Documentation: [🎨 Design, Film & Video Document](categories/design_film_video.md) (28 skills)*
+📁 *Full Documentation: [🎨 Design, Film & Video Document](categories/design_film_video.md) (29 skills)*
 
-[`algorithmic-art`](algorithmic-art/SKILL.md) • [`artifacts-builder`](artifacts-builder/SKILL.md) • [`brand-guidelines`](brand-guidelines/SKILL.md) • [`canvas-design`](canvas-design/SKILL.md) • [`design-system-starter`](design-system-starter/SKILL.md) • [`director`](director/SKILL.md) • [`draw-io`](draw-io/SKILL.md) • [`excalidraw`](excalidraw/SKILL.md) • [`hyperframes`](hyperframes/SKILL.md) • [`hyperframes-cli`](hyperframes-cli/SKILL.md) • [`hyperframes-registry`](hyperframes-registry/SKILL.md) • [`image-enhancer`](image-enhancer/SKILL.md) • [`marp-slide`](marp-slide/SKILL.md) • [`meme-factory`](meme-factory/SKILL.md) • [`slack-gif-creator`](slack-gif-creator/SKILL.md) • [`startup-business-pipeline`](startup-business-pipeline/SKILL.md) • [`startup-strategy-orchestrator`](startup-strategy-orchestrator/SKILL.md) • [`theme-factory`](theme-factory/SKILL.md) • [`video-brand-pipeline-orchestrator`](video-brand-pipeline-orchestrator/SKILL.md) • [`video-content-orchestrator`](video-content-orchestrator/SKILL.md) • [`video-downloader`](video-downloader/SKILL.md) • [`video-edit`](video-edit/SKILL.md) • [`video-to-landing-page`](video-to-landing-page/SKILL.md) • [`yuv-brand-orchestrator`](yuv-brand-orchestrator/SKILL.md) • [`yuv-decks`](yuv-decks/SKILL.md) • [`yuv-design-system`](yuv-design-system/SKILL.md) • [`yuv-pilot`](yuv-pilot/SKILL.md) • [`yuv-viral-video`](yuv-viral-video/SKILL.md)
+[`algorithmic-art`](algorithmic-art/SKILL.md) • [`artifacts-builder`](artifacts-builder/SKILL.md) • [`brand-guidelines`](brand-guidelines/SKILL.md) • [`canvas-design`](canvas-design/SKILL.md) • [`design-system-starter`](design-system-starter/SKILL.md) • [`director`](director/SKILL.md) • [`draw-io`](draw-io/SKILL.md) • [`excalidraw`](excalidraw/SKILL.md) • [`hyperframes`](hyperframes/SKILL.md) • [`hyperframes-cli`](hyperframes-cli/SKILL.md) • [`hyperframes-registry`](hyperframes-registry/SKILL.md) • [`image-enhancer`](image-enhancer/SKILL.md) • [`marp-slide`](marp-slide/SKILL.md) • [`meme-factory`](meme-factory/SKILL.md) • [`ppt-designer`](ppt-designer/SKILL.md) • [`slack-gif-creator`](slack-gif-creator/SKILL.md) • [`startup-business-pipeline`](startup-business-pipeline/SKILL.md) • [`startup-strategy-orchestrator`](startup-strategy-orchestrator/SKILL.md) • [`theme-factory`](theme-factory/SKILL.md) • [`video-brand-pipeline-orchestrator`](video-brand-pipeline-orchestrator/SKILL.md) • [`video-content-orchestrator`](video-content-orchestrator/SKILL.md) • [`video-downloader`](video-downloader/SKILL.md) • [`video-edit`](video-edit/SKILL.md) • [`video-to-landing-page`](video-to-landing-page/SKILL.md) • [`yuv-brand-orchestrator`](yuv-brand-orchestrator/SKILL.md) • [`yuv-decks`](yuv-decks/SKILL.md) • [`yuv-design-system`](yuv-design-system/SKILL.md) • [`yuv-pilot`](yuv-pilot/SKILL.md) • [`yuv-viral-video`](yuv-viral-video/SKILL.md)
 
 ### 📄 Document & Media Processing
 📁 *Full Documentation: [📄 Document & Media Processing Document](categories/document_media_processing.md) (8 skills)*
@@ -482,7 +483,7 @@ This repository manages **495** modular AI skills across 12 primary domains.
 [`content-research-writer`](content-research-writer/SKILL.md) • [`daily-meeting-update`](daily-meeting-update/SKILL.md) • [`difficult-workplace-conversations`](difficult-workplace-conversations/SKILL.md) • [`domain-name-brainstormer`](domain-name-brainstormer/SKILL.md) • [`feedback-mastery`](feedback-mastery/SKILL.md) • [`file-organizer`](file-organizer/SKILL.md) • [`humanizer`](humanizer/SKILL.md) • [`internal-comms`](internal-comms/SKILL.md) • [`lead-research-assistant`](lead-research-assistant/SKILL.md) • [`lesson-learned`](lesson-learned/SKILL.md) • [`meeting-insights-analyzer`](meeting-insights-analyzer/SKILL.md) • [`naming-analyzer`](naming-analyzer/SKILL.md) • [`professional-communication`](professional-communication/SKILL.md) • [`raffle-winner-picker`](raffle-winner-picker/SKILL.md) • [`researcher`](researcher/SKILL.md) • [`session-handoff`](session-handoff/SKILL.md) • [`writing-clearly-and-concisely`](writing-clearly-and-concisely/SKILL.md)
 
 ### 📦 Other User Skills
-📁 *Full Documentation: [Other User Skills Document](categories/other_user.md) (18 skills)*
+📁 *Full Documentation: [Other User Skills Document](categories/other_user.md) (20 skills)*
 
-[`advisor`](advisor/SKILL.md) • [`codex`](codex/SKILL.md) • [`command-creator`](command-creator/SKILL.md) • [`competitive-ads-extractor`](competitive-ads-extractor/SKILL.md) • [`crafting-effective-readmes`](crafting-effective-readmes/SKILL.md) • [`delegate`](delegate/SKILL.md) • [`jira`](jira/SKILL.md) • [`mermaid-diagrams`](mermaid-diagrams/SKILL.md) • [`multimedia-production-orchestrator`](multimedia-production-orchestrator/SKILL.md) • [`nano-banana-pro`](nano-banana-pro/SKILL.md) • [`oracle`](oracle/SKILL.md) • [`parallax-landing-page`](parallax-landing-page/SKILL.md) • [`perplexity`](perplexity/SKILL.md) • [`planner`](planner/SKILL.md) • [`plugin-forge`](plugin-forge/SKILL.md) • [`scout`](scout/SKILL.md) • [`ship-learn-next`](ship-learn-next/SKILL.md) • [`worker`](worker/SKILL.md)
+[`advisor`](advisor/SKILL.md) • [`codex`](codex/SKILL.md) • [`command-creator`](command-creator/SKILL.md) • [`competitive-ads-extractor`](competitive-ads-extractor/SKILL.md) • [`crafting-effective-readmes`](crafting-effective-readmes/SKILL.md) • [`delegate`](delegate/SKILL.md) • [`jira`](jira/SKILL.md) • [`jsi-depend-manager`](jsi-depend-manager/SKILL.md) • [`mermaid-diagrams`](mermaid-diagrams/SKILL.md) • [`multimedia-production-orchestrator`](multimedia-production-orchestrator/SKILL.md) • [`nano-banana-pro`](nano-banana-pro/SKILL.md) • [`oracle`](oracle/SKILL.md) • [`parallax-landing-page`](parallax-landing-page/SKILL.md) • [`perplexity`](perplexity/SKILL.md) • [`pfsense-management`](pfsense-management/SKILL.md) • [`planner`](planner/SKILL.md) • [`plugin-forge`](plugin-forge/SKILL.md) • [`scout`](scout/SKILL.md) • [`ship-learn-next`](ship-learn-next/SKILL.md) • [`worker`](worker/SKILL.md)
 

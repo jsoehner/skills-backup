@@ -13,7 +13,7 @@ readme_path = os.path.join(repo_dir, "README.md")
 USER_CATEGORIES = {
     "design_film_video": {
         "title": "🎨 Design, Film & Video",
-        "patterns": [r"yuv-", r"video", r"film", r"director", r"hyperframes", r"canvas-design", r"algorithmic-art", r"image-enhancer", r"theme-factory", r"slack-gif-creator", r"excalidraw", r"draw-io", r"marp-slide", r"art", r"brand", r"decks", r"meme-factory"]
+        "patterns": [r"yuv-", r"video", r"film", r"director", r"hyperframes", r"canvas-design", r"algorithmic-art", r"image-enhancer", r"theme-factory", r"slack-gif-creator", r"excalidraw", r"draw-io", r"marp-slide", r"ppt-designer", r"art", r"brand", r"decks", r"meme-factory"]
     },
     "document_media_processing": {
         "title": "📄 Document & Media Processing",

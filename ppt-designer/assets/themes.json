@@ -1,0 +1,329 @@
+{
+  "executive-navy": {
+    "name": "Executive Navy",
+    "description": "Boardroom-ready deep navy with crisp cyan accents and warm slate surfaces.",
+    "mode": "light",
+    "colors": {
+      "bg": "#F8FAFC",
+      "surface": "#FFFFFF",
+      "surface_alt": "#EEF2F7",
+      "primary": "#0F2942",
+      "secondary": "#1E4E79",
+      "accent": "#0284C7",
+      "accent_alt": "#D97706",
+      "text": "#0F172A",
+      "text_muted": "#475569",
+      "small_print": "#64748B",
+      "border": "#CBD5E1",
+      "cover_bg": "#0F2942",
+      "cover_text": "#F8FAFC",
+      "positive": "#059669",
+      "warning": "#D97706",
+      "negative": "#DC2626",
+      "chart_series": ["#0F2942", "#0284C7", "#D97706", "#059669", "#6366F1", "#64748B"]
+    },
+    "fonts": {
+      "heading": "Calibri",
+      "body": "Calibri",
+      "mono": "Consolas"
+    }
+  },
+  "consulting-slate": {
+    "name": "Consulting Slate",
+    "description": "MBB-inspired analytical clarity: charcoal headers, cobalt highlights, high-density grid discipline.",
+    "mode": "light",
+    "colors": {
+      "bg": "#FFFFFF",
+      "surface": "#F8FAFC",
+      "surface_alt": "#F1F5F9",
+      "primary": "#1E293B",
+      "secondary": "#334155",
+      "accent": "#2563EB",
+      "accent_alt": "#0D9488",
+      "text": "#0F172A",
+      "text_muted": "#475569",
+      "small_print": "#64748B",
+      "border": "#E2E8F0",
+      "cover_bg": "#111827",
+      "cover_text": "#FFFFFF",
+      "positive": "#16A34A",
+      "warning": "#CA8A04",
+      "negative": "#DC2626",
+      "chart_series": ["#1E293B", "#2563EB", "#0D9488", "#F59E0B", "#7C3AED", "#94A3B8"]
+    },
+    "fonts": {
+      "heading": "Arial",
+      "body": "Arial",
+      "mono": "Courier New"
+    }
+  },
+  "editorial-warm": {
+    "name": "Editorial Warm",
+    "description": "Magazine-grade warm ivory canvas, espresso ink, terracotta and forest accents for storytelling.",
+    "mode": "light",
+    "colors": {
+      "bg": "#FAF7F2",
+      "surface": "#FFFFFF",
+      "surface_alt": "#F3ECE1",
+      "primary": "#2C1E18",
+      "secondary": "#5C4033",
+      "accent": "#C85A32",
+      "accent_alt": "#2E6F5E",
+      "text": "#231915",
+      "text_muted": "#5C4F47",
+      "small_print": "#7A6B63",
+      "border": "#E4D9C9",
+      "cover_bg": "#2C1E18",
+      "cover_text": "#FAF7F2",
+      "positive": "#2E6F5E",
+      "warning": "#C27D2C",
+      "negative": "#B9382C",
+      "chart_series": ["#C85A32", "#2E6F5E", "#2C1E18", "#D99B26", "#7E5A9B", "#8C7B70"]
+    },
+    "fonts": {
+      "heading": "Georgia",
+      "body": "Calibri",
+      "mono": "Consolas"
+    }
+  },
+  "dark-cyber": {
+    "name": "Dark Cyber",
+    "description": "High-contrast obsidian dark mode with electric cyan and amber highlights for engineering and security briefings.",
+    "mode": "dark",
+    "colors": {
+      "bg": "#0B1120",
+      "surface": "#131C31",
+      "surface_alt": "#1B2742",
+      "primary": "#E2E8F0",
+      "secondary": "#94A3B8",
+      "accent": "#38BDF8",
+      "accent_alt": "#F59E0B",
+      "text": "#F1F5F9",
+      "text_muted": "#CBD5E1",
+      "small_print": "#94A3B8",
+      "border": "#263554",
+      "cover_bg": "#060A14",
+      "cover_text": "#F8FAFC",
+      "positive": "#34D399",
+      "warning": "#FBBF24",
+      "negative": "#F87171",
+      "chart_series": ["#38BDF8", "#F59E0B", "#34D399", "#A78BFA", "#FB7185", "#94A3B8"]
+    },
+    "fonts": {
+      "heading": "Trebuchet MS",
+      "body": "Calibri",
+      "mono": "Consolas"
+    }
+  },
+  "emerald-growth": {
+    "name": "Emerald Growth",
+    "description": "Fresh deep pine and emerald palette suited for sustainability, healthcare, and growth strategy decks.",
+    "mode": "light",
+    "colors": {
+      "bg": "#F4F9F6",
+      "surface": "#FFFFFF",
+      "surface_alt": "#E6F2EC",
+      "primary": "#064E3B",
+      "secondary": "#047857",
+      "accent": "#10B981",
+      "accent_alt": "#0284C7",
+      "text": "#0F1F1A",
+      "text_muted": "#3F5A50",
+      "small_print": "#5B746A",
+      "border": "#CBE2D7",
+      "cover_bg": "#064E3B",
+      "cover_text": "#ECFDF5",
+      "positive": "#059669",
+      "warning": "#D97706",
+      "negative": "#DC2626",
+      "chart_series": ["#064E3B", "#10B981", "#0284C7", "#D97706", "#6366F1", "#6B8F7E"]
+    },
+    "fonts": {
+      "heading": "Trebuchet MS",
+      "body": "Calibri",
+      "mono": "Consolas"
+    }
+  },
+  "ocean-analytics": {
+    "name": "Ocean Analytics",
+    "description": "Crisp marine teal and indigo data-storytelling theme engineered for dense telemetry and financial decks.",
+    "mode": "light",
+    "colors": {
+      "bg": "#F5F9FC",
+      "surface": "#FFFFFF",
+      "surface_alt": "#E8F1F8",
+      "primary": "#0C3559",
+      "secondary": "#155E75",
+      "accent": "#0891B2",
+      "accent_alt": "#EA580C",
+      "text": "#0F172A",
+      "text_muted": "#475569",
+      "small_print": "#64748B",
+      "border": "#CBD5E1",
+      "cover_bg": "#0C3559",
+      "cover_text": "#F0F9FF",
+      "positive": "#0D9488",
+      "warning": "#D97706",
+      "negative": "#E11D48",
+      "chart_series": ["#0891B2", "#0C3559", "#EA580C", "#0D9488", "#4F46E5", "#64748B"]
+    },
+    "fonts": {
+      "heading": "Calibri",
+      "body": "Calibri",
+      "mono": "Consolas"
+    }
+  },
+  "terracotta-modern": {
+    "name": "Terracotta Modern",
+    "description": "Bold contemporary charcoal and burnt sienna palette with crisp contrast for product launches and pitches.",
+    "mode": "light",
+    "colors": {
+      "bg": "#FDFCFB",
+      "surface": "#FFFFFF",
+      "surface_alt": "#F7F1ED",
+      "primary": "#1F2421",
+      "secondary": "#495057",
+      "accent": "#D45113",
+      "accent_alt": "#2A9D8F",
+      "text": "#1B1F1D",
+      "text_muted": "#525855",
+      "small_print": "#737A76",
+      "border": "#E5DDD7",
+      "cover_bg": "#1F2421",
+      "cover_text": "#FDFCFB",
+      "positive": "#2A9D8F",
+      "warning": "#E9A825",
+      "negative": "#C1121F",
+      "chart_series": ["#D45113", "#1F2421", "#2A9D8F", "#E9A825", "#5E60CE", "#8D99AE"]
+    },
+    "fonts": {
+      "heading": "Trebuchet MS",
+      "body": "Arial",
+      "mono": "Courier New"
+    }
+  },
+  "monochrome-swiss": {
+    "name": "Monochrome Swiss",
+    "description": "International Typographic Style: razor-sharp black/white grids with a single Swiss red signal accent.",
+    "mode": "light",
+    "colors": {
+      "bg": "#FFFFFF",
+      "surface": "#F7F7F7",
+      "surface_alt": "#EFEFEF",
+      "primary": "#111111",
+      "secondary": "#333333",
+      "accent": "#D92626",
+      "accent_alt": "#111111",
+      "text": "#111111",
+      "text_muted": "#4B4B4B",
+      "small_print": "#6E6E6E",
+      "border": "#D4D4D4",
+      "cover_bg": "#111111",
+      "cover_text": "#FFFFFF",
+      "positive": "#15803D",
+      "warning": "#B45309",
+      "negative": "#D92626",
+      "chart_series": ["#111111", "#D92626", "#525252", "#9CA3AF", "#B91C1C", "#262626"]
+    },
+    "fonts": {
+      "heading": "Helvetica",
+      "body": "Helvetica",
+      "mono": "Courier New"
+    }
+  },
+  "quantum-midnight": {
+    "name": "Quantum Midnight",
+    "description": "Deep midnight-navy engineering canvas with glowing cyan, emerald, amber, and violet accents for cryptography, AI, and systems architecture.",
+    "mode": "dark",
+    "colors": {
+      "bg": "#0B1221",
+      "surface": "#121E36",
+      "surface_alt": "#18294A",
+      "primary": "#F8FAFC",
+      "secondary": "#1E3A5F",
+      "accent": "#06B6D4",
+      "accent_alt": "#F59E0B",
+      "text": "#E2E8F0",
+      "text_muted": "#94A3B8",
+      "small_print": "#94A3B8",
+      "border": "#263B63",
+      "cover_bg": "#060B16",
+      "cover_text": "#F8FAFC",
+      "positive": "#10B981",
+      "warning": "#F59E0B",
+      "negative": "#F43F5E",
+      "chart_series": ["#06B6D4", "#10B981", "#F59E0B", "#8B5CF6", "#F43F5E", "#38BDF8"]
+    },
+    "fonts": {
+      "heading": "Trebuchet MS",
+      "body": "Calibri",
+      "mono": "Consolas"
+    }
+  },
+  "threat-obsidian": {
+    "name": "Threat Obsidian",
+    "description": "High-contrast slate-obsidian security review theme with semantic emerald-mint and warm amber contrast surfaces for threat models and pentests.",
+    "mode": "dark",
+    "colors": {
+      "bg": "#0F172A",
+      "surface": "#1E293B",
+      "surface_alt": "#273549",
+      "primary": "#F8FAFC",
+      "secondary": "#334155",
+      "accent": "#38BDF8",
+      "accent_alt": "#F59E0B",
+      "text": "#F1F5F9",
+      "text_muted": "#CBD5E1",
+      "small_print": "#94A3B8",
+      "border": "#334155",
+      "cover_bg": "#090E1A",
+      "cover_text": "#FFFFFF",
+      "positive": "#10B981",
+      "warning": "#F59E0B",
+      "negative": "#EF4444",
+      "positive_surface": "#ECFDF5",
+      "positive_text": "#064E3B",
+      "warning_surface": "#FFFBEB",
+      "warning_text": "#78350F",
+      "chart_series": ["#10B981", "#F59E0B", "#38BDF8", "#EF4444", "#A78BFA", "#94A3B8"]
+    },
+    "fonts": {
+      "heading": "Arial",
+      "body": "Calibri",
+      "mono": "Consolas"
+    }
+  },
+  "editorial-crimson": {
+    "name": "Editorial Crimson",
+    "description": "Warm ivory storytelling canvas with bold crimson, deep charcoal, and forest accents for executive plain-English narratives and risk reframing.",
+    "mode": "light",
+    "colors": {
+      "bg": "#FAF7F4",
+      "surface": "#FFFFFF",
+      "surface_alt": "#F4ECE8",
+      "primary": "#1E293B",
+      "secondary": "#334155",
+      "accent": "#C8102E",
+      "accent_alt": "#0F766E",
+      "text": "#1E293B",
+      "text_muted": "#475569",
+      "small_print": "#64748B",
+      "border": "#E2D9D3",
+      "cover_bg": "#1E293B",
+      "cover_text": "#FAF7F4",
+      "positive": "#0F766E",
+      "warning": "#D97706",
+      "negative": "#C8102E",
+      "positive_surface": "#ECFDF5",
+      "positive_text": "#065F46",
+      "warning_surface": "#FEF2F2",
+      "warning_text": "#991B1B",
+      "chart_series": ["#C8102E", "#0F766E", "#1E293B", "#D97706", "#6366F1", "#64748B"]
+    },
+    "fonts": {
+      "heading": "Trebuchet MS",
+      "body": "Calibri",
+      "mono": "Consolas"
+    }
+  }
+}
