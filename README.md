@@ -225,12 +225,12 @@ Before and after deploying, verify the deployment status across your runtimes:
 
 ## Architecture Decisions (ADRs)
 
+- **[ADR-0020: `bitwarden-cli` Zero-Exposure Agent Secret Injection Architecture](docs/adr/0020-bitwarden-cli-zero-exposure-secret-injection.md)** — Introduces the self-contained `bitwarden-cli` skill using a RAM-backed `tmpfs` session handoff (`/run/user/$(id -u)/bw_session`, `chmod 600`), zero-echo runtime secret injection across isolated agent subshells, accidental-paste rotation guardrails, and `bws` least-privilege guidance.
 - **[ADR-0019: `ppt-designer` v4.1 Visual Craft — Gamma Editorial, SlidesPilot Pastel Studio, Kimi Morandi, Multi-Theme Mixing & Scotia Typography](docs/adr/0019-ppt-designer-v4-editorial-craft-multi-theme-and-scotia-typography.md)** — Expands `ppt-designer` to 25 native layouts, 14 themes, 9 templates, organic text-proportional sizing, aspect-safe hero banners, multi-theme per-slide mixing, `Scotia` corporate font override, and Kimi-inspired 5-second rule QA gating.
 - **[ADR-0018: `ppt-designer` Multi-Plane Presentation Engine, Subject-Aware Theming, and Inline Hyperlinked Footnotes](docs/adr/0018-ppt-designer-multi-plane-presentation-architecture.md)** — Introduces the self-contained `ppt-designer` skill with 11 themes, 14 native DrawingML layouts, 4 starter templates, OOXML `<a:hlink>` dark-mode contrast override, and compact per-slide hyperlinked footnotes.
 - **[ADR-0017: Export `PIP_CLIENT_CERT` mTLS Bundle and Secret Fallback Guard in `trusted-oss-github-setup` CI Template](docs/adr/0017-trusted-oss-ci-pip-mtls-client-cert-and-secret-fallback.md)** — Repositories onboarded with the `trusted-oss-github-setup` skill receive a reusable GitHub Actions step from `trusted-oss-github-setup/te...
-- **[ADR 0016: Fork Guardrail and Pre-Flight Memory Retrieval Protocol](docs/adr/0016-fork-guardrail-and-preflight-memory-protocol.md)** — Autonomous AI agent runtimes (such as Gemini CLI, Pi Agent, Claude Code, and OpenCode) frequently execute across diverse local and remote...
 
-Browse the complete decision log (19 total ADRs) in [docs/adr/README.md](docs/adr/README.md).
+Browse the complete decision log (20 total ADRs) in [docs/adr/README.md](docs/adr/README.md).
 
 ## Contributing
 

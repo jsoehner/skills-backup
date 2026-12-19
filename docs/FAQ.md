@@ -34,6 +34,24 @@ Run with an isolated profile directory:
 HOME=/tmp uv run ppt-designer/scripts/render_preview.py deck.pptx preview_out/
 ```
 
+## `bitwarden-cli` Skill
+
+### How can an AI agent use my Bitwarden secrets without me pasting them in chat?
+Unlock Bitwarden in your own terminal and write the raw session key to your RAM-backed runtime directory (`chmod 600`, auto-cleared on reboot):
+```bash
+install -m 600 /dev/null "/run/user/$(id -u)/bw_session" && bw unlock --raw > "/run/user/$(id -u)/bw_session"
+```
+The agent reads the session file inside a subshell and injects fetched credentials directly into the target command's environment (`TARGET_SECRET="$(BW_SESSION="$(cat ...)" bw get password "<item>")" <cmd>`) without printing either the session key or the secret value.
+
+### Why does `export BW_SESSION="..."` in my terminal not carry over to agent commands?
+Each agent tool invocation runs in a fresh, isolated subshell, so environment variables exported in a separate interactive terminal are not inherited. Storing the session token in `/run/user/$(id -u)/bw_session` (`tmpfs`, `chmod 600`) bridges subshells without writing secrets to disk or Git.
+
+### What should I do if I accidentally paste `BW_SESSION` into chat?
+Treat it as exposed in the conversation history: immediately run `bw lock` to invalidate the session, then generate a fresh session locally with `bw unlock --raw > "/run/user/$(id -u)/bw_session"` without pasting the new token.
+
+### When should I use Bitwarden Secrets Manager (`bws`) instead of `bw`?
+Whenever you want least-privilege isolation. An unlocked `bw` session can access your full personal vault, whereas `bws` lets you scope a read-only Machine Account to a single project and specific secret IDs.
+
 ## Repository & Deployment
 
 ### How do I deploy newly added skills like `ppt-designer` to my local AI clients?

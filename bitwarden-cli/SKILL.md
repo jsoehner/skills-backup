@@ -51,3 +51,22 @@ When the task finishes, remind the user (or run if requested) to lock the vault 
 ```bash
 bw lock && rm -f "/run/user/$(id -u)/bw_session"
 ```
+
+## Architecture Flow
+
+```mermaid
+sequenceDiagram
+    participant User as User Terminal
+    participant Tmpfs as "/run/user/<uid>/bw_session (tmpfs 600)"
+    participant Agent as AI Agent Subshell
+    participant BW as Bitwarden CLI (bw)
+    participant Cmd as Target Command
+
+    User->>BW: "bw unlock --raw" (master password stays local)
+    BW-->>Tmpfs: Write raw BW_SESSION (RAM only, chmod 600)
+    Agent->>Tmpfs: Read BW_SESSION inside subshell (no echo)
+    Agent->>BW: "bw get password <item>" (captured in env var)
+    BW-->>Cmd: Inject secret directly into target env/stdin
+    Cmd-->>Agent: Return non-secret command status/output
+    User->>BW: "bw lock && rm -f bw_session" (teardown)
+```
