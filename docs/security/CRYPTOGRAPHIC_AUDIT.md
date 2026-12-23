@@ -15,7 +15,7 @@
 
 | Evaluation Layer | Coverage / Status | Audit Confidence Assessment |
 |---|---|---|
-| **First-Party Code (`src/`, `scripts/`)** | **100% Audited** (4 Crypto Primitive(s) Inventoried across Configuration (2), PowerShell (1), Python (1), Shell (1)) | 🟢 **HIGH** (Direct AST & SAST verified) |
+| **First-Party Code (`src/`, `scripts/`)** | **100% Audited** (4 Crypto Primitive(s) Inventoried across Configuration (4), PowerShell (1), Python (1), Shell (1)) | 🟢 **HIGH** (Direct AST & SAST verified) |
 | **Third-Party Supply Chain** | **70.8%** (17 of 24 dependencies cataloged) | 🟡 MEDIUM (Known profiles assimilated) |
 | **Overall Audit Confidence Score** | **72.0%** | 🟡 MEDIUM (7 unassimilated supply chain dependencies) |
 
@@ -25,14 +25,14 @@
 
 | Component Name | Primitive | Key/Parameter Set | PQC Standard | Provenance / Location(s) |
 |---|---|---|---|---|
-| `ML-KEM-768` | kem | 768 | ML-KEM (FIPS 203) | First-Party Code (SAST/AST)<br>`ppt-designer/templates/engineering_domain_brief.json:25` |
-| `ML-DSA-65` | signature | 65 | ML-DSA (FIPS 204) | First-Party Code (SAST/AST)<br>`ppt-designer/templates/engineering_domain_brief.json:25` |
+| `ML-KEM-768` | kem | 768 | ML-KEM (FIPS 203) | First-Party Code (SAST/AST)<br>`skills/ppt-designer/templates/engineering_domain_brief.json:25`<br>`ppt-designer/templates/engineering_domain_brief.json:25` |
+| `ML-DSA-65` | signature | 65 | ML-DSA (FIPS 204) | First-Party Code (SAST/AST)<br>`skills/ppt-designer/templates/engineering_domain_brief.json:25`<br>`ppt-designer/templates/engineering_domain_brief.json:25` |
 
 ### ⚠️ Quantum-Vulnerable Assets & Remediation Plan
 
 | Component / Algorithm | Type / Primitive | Key Length / Curve | Recommended Target | Provenance / Context |
 |---|---|---|---|---|
-| **`RSA-2048`**<br><sub>RSA-2048</sub> | algorithm / signature | 2048 | **ML-KEM-768 / Kyber (FIPS 203)** | First-Party Code (SAST/AST)<br>`security-governance-orchestrator/templates/pre-commit.ps1:33`<br><sub><code>[PEM/PKI Header Detected]</code></sub><br><br>`security-governance-orchestrator/templates/pre-commit.sh:25`<br><sub><code>SECRET_PATTERNS="(AKIA[0-9A-Z]{16}\|ghp_[0-9a-zA-Z]{36}\|BEGIN (RSA\|EC\|DSA\|OPENSSH) PRIVATE KEY\|eyJhbGciOi\|sk_live_[0-9a-z</code></sub> |
+| **`RSA-2048`**<br><sub>RSA-2048</sub> | algorithm / signature | 2048 | **ML-KEM-768 / Kyber (FIPS 203)** | First-Party Code (SAST/AST)<br>`security-governance-orchestrator/templates/pre-commit.sh:25`<br><sub><code>SECRET_PATTERNS="(AKIA[0-9A-Z]{16}\|ghp_[0-9a-zA-Z]{36}\|BEGIN (RSA\|EC\|DSA\|OPENSSH) PRIVATE KEY\|eyJhbGciOi\|sk_live_[0-9a-z</code></sub><br><br>`security-governance-orchestrator/templates/pre-commit.ps1:33`<br><sub><code>[PEM/PKI Header Detected]</code></sub> |
 | **`certifi (Certifi Mozilla Root CA Bundle (RSA-2048/4096 & ECDSA P-256/P-384))`**<br><sub>RSA-2048 / ECDSA-P256</sub> | certificate / certificate | 2048-4096 | **Track Mozilla CA program transition to ML-DSA / SLH-DSA root trust anchors** | Assimilated Upstream CBOM: Certifi Mozilla CA Root Bundle<br>`Dependency: certifi@2025.1.31` |
 | **`urllib3 (urllib3 TLS PoolManager & X.509 Peer Verification)`**<br><sub>TLS 1.2 / 1.3 (ECDHE / RSA / ECDSA)</sub> | protocol / protocol | 2048 / 256 | **Enable post-quantum hybrid TLS groups (X25519MLKEM768) in underlying Python ssl runtime** | Assimilated Upstream CBOM: urllib3 SSLContext & X.509 Verification Profile<br>`Dependency: urllib3@2.3.0` |
 
