@@ -1,0 +1,52 @@
+{
+  "title": "Multi-Slide Strategy & Roadmap Deck Template",
+  "theme": "executive-navy",
+  "footer_brand": "Strategy & Architecture Office",
+  "references": {
+    "1": {"label": "Industry Benchmark Study", "url": "https://example.com/study"}
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "kicker": "STRATEGIC INITIATIVE",
+      "title": "Presentation Title",
+      "subtitle": "Concise executive framing subtitle",
+      "meta": "Prepared by Team  |  Date",
+      "image": "path/to/cover_hero.png",
+      "small_print": "Classification & baseline note[^1]."
+    },
+    {
+      "layout": "kpi_dashboard",
+      "kicker": "CURRENT STATE",
+      "title": "Headline metric assertion summarizing business impact[^1]",
+      "kpis": [
+        {"icon": "trend_up", "value": "+34%", "label": "Primary KPI", "delta": "+8% YoY", "status": "positive", "detail": "Key driver summary."},
+        {"icon": "clock", "value": "14ms", "label": "Latency SLA", "delta": "-42% p99", "status": "positive", "detail": "Edge optimization."},
+        {"icon": "dollar", "value": "$1.2M", "label": "Annual Savings", "delta": "On Target", "status": "positive", "detail": "Run-rate reduction."}
+      ],
+      "synthesis": {"icon": "lightbulb", "title": "Executive Synthesis", "body": "Connecting the metrics into one actionable conclusion[^1]."},
+      "small_print": "Methodology and measurement window[^1]."
+    },
+    {
+      "layout": "process_timeline",
+      "kicker": "EXECUTION ROADMAP",
+      "title": "Three-phase rollout delivers measurable value within 90 days",
+      "steps": [
+        {"phase": "PHASE 1 · DAYS 1–30", "icon": "compass", "title": "Baseline & Pilot", "bullets": ["Scope pilot cohort", "Establish telemetry"], "deliverable": "Pilot Charter"},
+        {"phase": "PHASE 2 · DAYS 31–60", "icon": "gear", "title": "Scale & Harden", "bullets": ["Automate guardrails", "Verify SLAs"], "deliverable": "Production Gate"},
+        {"phase": "PHASE 3 · DAYS 61–90", "icon": "rocket", "title": "Full Cutover", "bullets": ["Migrate remaining workloads", "Decommission legacy"], "deliverable": "Sign-Off Report"}
+      ],
+      "small_print": "Assumes dedicated engineering allocation and executive steering review at Day 30 and Day 60."
+    },
+    {
+      "layout": "closing_cta",
+      "kicker": "DECISIONS & NEXT STEPS",
+      "title": "Approve Phase 1 scope to begin execution next week",
+      "actions": [
+        {"icon": "check", "owner": "Sponsor", "timeline": "This Week", "title": "Ratify Scope & Budget", "detail": "Sign off on pilot success criteria[^1]."}
+      ],
+      "contact": {"headline": "Program Contact", "details": "team@example.com"},
+      "small_print": "Exit criteria reviewed at Day 30 gate."
+    }
+  ]
+}

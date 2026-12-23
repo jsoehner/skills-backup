@@ -1,0 +1,45 @@
+{
+  "title": "Three-Pillar Lifecycle Flow Infographic",
+  "theme": "quantum-midnight",
+  "footer_brand": "Technical Lifecycle Explainer",
+  "references": {
+    "1": {"label": "FIDO2 / WebAuthn Spec", "url": "https://www.w3.org/TR/webauthn-2/"}
+  },
+  "slides": [
+    {
+      "layout": "three_pillar_flow",
+      "kicker": "PASSWORDLESS AUTHENTICATION · LIFECYCLE ARCHITECTURE",
+      "title": "Passkeys replace shared secrets with hardware-bound public-key cryptography[^1]",
+      "pillars": [
+        {
+          "title": "Passkey Creation",
+          "subtitle": "Registration",
+          "cards": [
+            {"icon": "users", "title": "User Initiates Setup", "body": "Selects 'Create Passkey' and verifies via local biometric or PIN."},
+            {"icon": "lock", "title": "Key Pair Generation", "body": "Device generates a unique origin-bound public/private key pair[^1]."},
+            {"icon": "server", "title": "Public Key Registered", "body": "Only the public key is sent to the server; private key never leaves."}
+          ]
+        },
+        {
+          "title": "Passkey Storage",
+          "subtitle": "Where Key Lives",
+          "cards": [
+            {"icon": "cpu", "title": "On-Device Hardware", "body": "TPM / Secure Enclave locked to device for highest assurance."},
+            {"icon": "cloud", "title": "E2E Encrypted Sync", "body": "Syncs across linked devices via iCloud Keychain or Google Password Manager."},
+            {"icon": "shield", "title": "Dedicated Security Key", "body": "Portable FIDO2 hardware token (e.g. YubiKey) for phishing-resistant admin access[^1]."}
+          ]
+        },
+        {
+          "title": "Passkey Assertion",
+          "subtitle": "Authentication",
+          "cards": [
+            {"icon": "zap", "title": "Cryptographic Challenge", "body": "Service provider sends a single-use random challenge upon login."},
+            {"icon": "check", "title": "Local Biometric Sign", "body": "Authenticator signs the challenge locally with the private key[^1]."},
+            {"icon": "award", "title": "Server Verification", "body": "Server verifies signature against stored public key—logged in!"}
+          ]
+        }
+      ],
+      "small_print": "Standards: W3C WebAuthn Level 2 & FIDO CTAP2; origin-binding prevents credential replay on phishing domains[^1]."
+    }
+  ]
+}

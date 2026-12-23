@@ -1,0 +1,52 @@
+{
+  "title": "Engineering Domain & Cryptography Infographic Template",
+  "theme": "quantum-midnight",
+  "footer_brand": "Engineering Architecture Brief",
+  "references": {
+    "1": {"label": "Primary Technical Standard", "url": "https://example.com/standard"},
+    "2": {"label": "Production Benchmark Report", "url": "https://example.com/benchmark"}
+  },
+  "slides": [
+    {
+      "layout": "engineering_infographic",
+      "kicker": "ENGINEERING ARCHITECTURE BRIEF · DOMAIN OVERVIEW",
+      "title": "Assertion-led engineering takeaway connecting readiness to timeline[^1]",
+      "ribbon_steps": [
+        {"icon": "compass", "title": "01 Discover", "detail": "Inventory dependencies & runtime floors"},
+        {"icon": "globe", "title": "02 Transport", "detail": "Enable hybrid protocols on edge & origin"},
+        {"icon": "database", "title": "03 Storage", "detail": "Migrate long-lived secrets & KMS keys"},
+        {"icon": "lock", "title": "04 Identity", "detail": "Stage PKI & signature cutover"},
+        {"icon": "check", "title": "05 Verify", "detail": "Automate continuous compliance gates"}
+      ],
+      "image": "path/to/bespoke_hero_visual.png",
+      "hero_badge": {"metric": "73%", "label": "Production Adoption"},
+      "image_caption": "Visual metaphor illustrating core architectural transition[^2].",
+      "hero_pills": [
+        {"icon": "shield", "value": "FIPS 203/4", "label": "ML-KEM & ML-DSA"},
+        {"icon": "clock", "value": "2030 / 2035", "label": "Deprecation Horizon"}
+      ],
+      "insight_cards": [
+        {
+          "icon": "zap",
+          "title": "1. Immediate Production Readiness",
+          "body": "Concise operational summary of what ships enabled by default today and where the remaining gap sits[^1]."
+        },
+        {
+          "icon": "cpu",
+          "title": "2. Structural API & Protocol Shifts",
+          "body": "Non-obvious engineering changes (wire sizes, key separation, error semantics) developers must handle[^2]."
+        },
+        {
+          "icon": "shield",
+          "title": "3. Compliance Horizon & Defense-in-Depth",
+          "body": "Key regulatory deadlines and why hybrid fallbacks mitigate implementation side-channels[^1]."
+        }
+      ],
+      "bottom_callout": {
+        "label": "RUNTIME FLOORS",
+        "text": "Minimum verified versions across OS, TLS, and language SDKs required for zero-friction rollout[^2]."
+      },
+      "small_print": "Methodology & engineering caveats: Includes exact benchmark baselines, version floors, and protocol nuances[^1][^2]."
+    }
+  ]
+}

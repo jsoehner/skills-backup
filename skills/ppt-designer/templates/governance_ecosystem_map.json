@@ -1,0 +1,47 @@
+{
+  "title": "Enterprise Governance Ecosystem Map",
+  "theme": "consulting-slate",
+  "footer_brand": "Enterprise Architecture Governance",
+  "references": {
+    "1": {"label": "Enterprise ADR Governance", "url": "https://adr.github.io/"}
+  },
+  "slides": [
+    {
+      "layout": "governance_ecosystem_map",
+      "kicker": "ARCHITECTURE GOVERNANCE RELATIONSHIP MAP",
+      "title": "ADRs, ASRs, Security Debt, and Compensating Controls form one closed loop[^1]",
+      "inputs": {
+        "title": "Inputs (Drivers)",
+        "items": [
+          {"icon": "target", "text": "Business Strategy & Objectives"},
+          {"icon": "scale", "text": "Regulatory & Compliance Mandates"},
+          {"icon": "shield", "text": "Risk Appetite & Tolerance"},
+          {"icon": "document", "text": "Reference Architectures & Policies"},
+          {"icon": "alert", "text": "Incidents, Threats & Vulns"}
+        ]
+      },
+      "tiers": [
+        {"title": "Architectural Decision Records (ADR)", "detail": "Records architecturally significant choices, alternatives & delegated accountability[^1]."},
+        {"title": "Architecturally Significant Requirements (ASR)", "detail": "Defines non-functional quality attributes & hard design constraints."},
+        {"title": "Security Debt Records (SDR)", "detail": "Captures accepted risk, root cause, remediation plan, target date & owner."},
+        {"title": "Enterprise Compensating Controls (ECC)", "detail": "Approved alternative controls with monitoring, evidence & expiry cadence."}
+      ],
+      "outcomes": {
+        "title": "Consumers & Outcomes",
+        "items": [
+          {"icon": "users", "text": "Business & Product Owners"},
+          {"icon": "code", "text": "Architecture & Engineering"},
+          {"icon": "lock", "text": "SecOps, Risk & Audit Teams"},
+          {"icon": "award", "text": "Informed, Traceable Decisions"},
+          {"icon": "check", "text": "Audit-Ready Resilience"}
+        ]
+      },
+      "feedback_loop": [
+        {"title": "Evidence (Produced & Collected)", "detail": "ADRs, ASR baselines, threat models, control assessments & test logs."},
+        {"title": "Verification (Built It Right?)", "detail": "Design & code reviews, security testing, conformance checks & traceability."},
+        {"title": "Validation (Built the Right Thing?)", "detail": "Business value realized, resilience & pentest results, regulatory review."}
+      ],
+      "small_print": "Continuous Feedback Loop: Lessons learned feed back into Inputs to drive updated ADRs, SDRs, and ECC expiry reviews[^1]."
+    }
+  ]
+}

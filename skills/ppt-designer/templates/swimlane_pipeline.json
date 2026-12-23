@@ -1,0 +1,36 @@
+{
+  "title": "Two-Phase DevSecOps Swimlane Pipeline",
+  "theme": "quantum-midnight",
+  "footer_brand": "DevSecOps Automation Blueprint",
+  "references": {
+    "1": {"label": "GitHub Actions Security Docs", "url": "https://docs.github.com/en/actions/security-for-github-actions"}
+  },
+  "slides": [
+    {
+      "layout": "swimlane_pipeline",
+      "kicker": "AUTOMATED APP SECURITY PATCHING · CI/CD PIPELINE",
+      "title": "Two-phase agentic CI/CD turns live vulnerability discovery into verified PRs[^1]",
+      "lanes": [
+        {
+          "title": "Phase 1: Testing & Detection",
+          "steps": [
+            {"icon": "code", "title": "GitHub Repo (main)", "detail": "Commit triggers security workflow[^1]"},
+            {"icon": "gear", "title": "Actions Workflow", "detail": "Spins up isolated test environment"},
+            {"icon": "eye", "title": "Agent Security Test", "detail": "Executes dynamic probes on live app"},
+            {"icon": "alert", "title": "Vulnerability Found", "detail": "Captures reproducible PoC & trace"}
+          ]
+        },
+        {
+          "title": "Phase 2: Auto-Patching & Merging",
+          "steps": [
+            {"icon": "cpu", "title": "Auto-Remediation", "detail": "Synthesizes minimal secure patch"},
+            {"icon": "shield", "title": "Verify Patch", "detail": "Re-runs exploit + regression suite"},
+            {"icon": "layers", "title": "Push Patch Branch", "detail": "Commits signed fix to branch[^1]"},
+            {"icon": "check", "title": "PR Ready to Merge", "detail": "Human review & one-click deploy"}
+          ]
+        }
+      ],
+      "small_print": "Guardrails: Ephemeral runners, least-privilege GITHUB_TOKEN, and mandatory human approval before merge to main[^1]."
+    }
+  ]
+}

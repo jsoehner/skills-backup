@@ -1,0 +1,36 @@
+{
+  "title": "Executive Editorial & Risk Reframing Template",
+  "theme": "editorial-crimson",
+  "footer_brand": "Executive Plain-English Brief",
+  "references": {
+    "1": {"label": "Quarterly Executive Telemetry", "url": "https://example.com/telemetry"}
+  },
+  "slides": [
+    {
+      "layout": "two_column_visual",
+      "kicker": "EXECUTIVE BRIEF · PLAIN-ENGLISH PERSPECTIVE",
+      "title": "Why surface-level green metrics can mask underlying operational risk[^1]",
+      "visual_side": "left",
+      "image": "path/to/bespoke_editorial_visual.png",
+      "image_caption": "Visualizing the gap between snapshot percentages and real exposure.",
+      "points": [
+        {
+          "icon": "eye",
+          "heading": "The Illusion of Snapshot Ratios",
+          "body": "Expanding denominator inventory makes overdue critical issues look smaller on paper[^1]."
+        },
+        {
+          "icon": "target",
+          "heading": "Measure Exposure-Days, Not Just %",
+          "body": "Track how long high-severity gaps stay open alongside simple percentage trends."
+        },
+        {
+          "icon": "check",
+          "heading": "Zero-Disruption Adoption",
+          "body": "Keep existing executive scorecards while layering a 5-bucket receipt for closed vs. moved items."
+        }
+      ],
+      "small_print": "Baseline: Audited across Q1–Q4 enterprise operational metrics; zero changes to existing board cadence[^1]."
+    }
+  ]
+}

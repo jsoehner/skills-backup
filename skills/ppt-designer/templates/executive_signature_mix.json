@@ -1,0 +1,80 @@
+{
+  "title": "Executive Signature Mix — Multi-Theme High-Impact Deck Template",
+  "theme": "quantum-midnight",
+  "footer_brand": "Executive Architecture & Security Review",
+  "references": {
+    "1": {"label": "Primary Architecture Spec", "url": "https://example.com/spec"},
+    "2": {"label": "Security Standards Baseline", "url": "https://mas.owasp.org/"}
+  },
+  "slides": [
+    {
+      "theme": "quantum-midnight",
+      "layout": "gamma_bleed_split",
+      "visual_side": "right",
+      "kicker": "EXECUTIVE BRIEFING · SIGNATURE OPENER",
+      "title": "Assertion-led headline setting the governing verdict[^1]",
+      "lead": "Concise 2-line framing statement bridging executive risk and engineering reality[^1].",
+      "image": "path/to/bespoke_hero.jpg",
+      "hero_badge": {"metric": "Conditional Yes", "label": "Key gating condition"},
+      "points": [
+        {"icon": "shield", "heading": "Core Strength", "body": "Primary risk eliminated by the architecture[^1]."},
+        {"icon": "alert", "heading": "Critical Exposure", "body": "New boundary requiring empirical verification[^2]."}
+      ],
+      "small_print": "Scope & baseline methodology note[^1]."
+    },
+    {
+      "theme": "pastel-studio",
+      "layout": "pastel_quadrant_cards",
+      "title": "Core Findings & {{Architectural Verdict}}",
+      "subtitle": "{{Key Synthesis:}} Four-quadrant executive breakdown on an airy pure-white canvas[^1].",
+      "cards": [
+        {"icon": "layers", "title": "Pillar 1", "body": "Concise takeaway with clear impact[^1]."},
+        {"icon": "lock", "title": "Pillar 2", "body": "Direct security benefit verified by design."},
+        {"icon": "alert", "title": "Pillar 3", "body": "Primary risk surface requiring mitigation[^2]."},
+        {"icon": "code", "title": "Pillar 4", "body": "Evidence boundary and verification target."}
+      ],
+      "small_print": "Detailed engineering caveats and baseline assumptions[^1][^2]."
+    },
+    {
+      "theme": "editorial-warm",
+      "layout": "gamma_bento_showcase",
+      "kicker": "DEEP-DIVE PRIORITIES",
+      "title": "Four undocumented boundaries require empirical verification[^2]",
+      "image": "path/to/bespoke_hero.jpg",
+      "focal": {"metric": "0 Audits", "title": "Primary Evidence Gap", "body": "Why dynamic verification is mandatory before production[^2]."},
+      "tiles": [
+        {"icon": "globe", "tag": "Priority 1", "tone": "negative", "title": "Top Gate", "body": "First empirical test objective[^2]."},
+        {"icon": "zap", "tag": "Priority 2", "tone": "warning", "title": "Second Gate", "body": "Cryptographic or transport check."},
+        {"icon": "eye", "tag": "Priority 3", "tone": "accent", "title": "Third Gate", "body": "Isolation boundary check."},
+        {"icon": "shield", "tag": "Priority 4", "tone": "positive", "title": "Fourth Gate", "body": "Cleanup and data-hygiene check."}
+      ],
+      "small_print": "Verification scope and tooling notes[^2]."
+    },
+    {
+      "theme": "pastel-studio",
+      "layout": "workstream_playbook",
+      "title": "Execution Playbook: {{Three Parallel Workstreams}}",
+      "subtitle": "Structured, numbered verification steps across engineering and security teams.",
+      "workstreams": [
+        {"code": "WS 1", "icon": "code", "title": "Static Audit", "steps": [{"icon": "check", "text": "Verify artifact checksums & versions[^1]."}, {"icon": "lock", "text": "Audit manifests and secrets."}]},
+        {"code": "WS 2", "icon": "layers", "title": "Runtime Probing", "steps": [{"icon": "eye", "text": "Inspect live sandbox boundaries[^2]."}, {"icon": "shield", "text": "Verify bridge origin isolation."}]},
+        {"code": "WS 3", "icon": "globe", "title": "Network Capture", "steps": [{"icon": "zap", "text": "Confirm mandatory encryption & tamper rejection."}, {"icon": "database", "text": "Audit background session egress."}]}
+      ],
+      "small_print": "Execute all dynamic tests against isolated sandbox environments[^2]."
+    },
+    {
+      "theme": "executive-navy",
+      "layout": "gamma_editorial_pillars",
+      "kicker": "PATH TO PRODUCTION",
+      "title": "Three concrete steps to close the review cleanly",
+      "subtitle": "Pair dynamic testing with host hardening and written assurances before general availability.",
+      "pillars": [
+        {"icon": "eye", "title": "Verify Runtime", "bullets": ["Execute live protocol and egress tests[^2]."]},
+        {"icon": "lock", "title": "Harden Sandbox", "bullets": ["Enforce short token TTLs and logout cleanup[^1]."]},
+        {"icon": "check", "title": "Sign Off", "bullets": ["Collect vendor attestation and approve GA."]}
+      ],
+      "takeaway": {"label": "DECISION FOR LEADERSHIP", "text": "Approve pilot scope now; gate production launch on closing all empirical verification checks[^1][^2]."},
+      "small_print": "Governance alignment and review cadence notes[^1][^2]."
+    }
+  ]
+}
