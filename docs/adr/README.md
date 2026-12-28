@@ -26,6 +26,7 @@ This directory contains the Architecture Decision Records (ADRs) for the project
 | [0018](0018-ppt-designer-multi-plane-presentation-architecture.md) | `ppt-designer` Multi-Plane Presentation Engine, Subject-Aware Theming, and Inline Hyperlinked Footnotes | Accepted | 2026-12-13 |
 | [0019](0019-ppt-designer-v4-editorial-craft-multi-theme-and-scotia-typography.md) | `ppt-designer` v4.1 Visual Craft — Gamma Editorial, SlidesPilot Pastel Studio, Kimi Morandi, Multi-Theme Mixing & Scotia Typography | Accepted | 2026-12-13 |
 | [0020](0020-bitwarden-cli-zero-exposure-secret-injection.md) | `bitwarden-cli` Zero-Exposure Agent Secret Injection Architecture | Accepted | 2026-12-19 |
+| [0021](0021-pi-llama-cpp-dynamic-catalog-refresh.md) | `pi-llama-cpp-catalog` Dynamic Pi Harness Model Catalog Refresh for Single-Model & Router-Mode llama.cpp | Accepted | 2026-12-28 |
 
 ## Lifecycle
 - **Proposed**: The decision is being discussed.

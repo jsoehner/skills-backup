@@ -25,7 +25,7 @@ USER_CATEGORIES = {
     },
     "ai_llm_engineering": {
         "title": "🤖 AI, RAG & LLM Engineering",
-        "patterns": [r"ai-", r"llm", r"agent", r"langchain", r"rag", r"embedding", r"vector", r"prompt", r"openai", r"claude", r"gemini", r"copilot", r"semantic", r"similarity-search", r"hybrid-search", r"ml-", r"mlops", r"gepetto"]
+        "patterns": [r"ai-", r"llm", r"llama", r"agent", r"langchain", r"rag", r"embedding", r"vector", r"prompt", r"openai", r"claude", r"gemini", r"copilot", r"semantic", r"similarity-search", r"hybrid-search", r"ml-", r"mlops", r"gepetto"]
     },
     "databases_data": {
         "title": "🗄️ Databases & Data Engineering",

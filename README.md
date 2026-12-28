@@ -207,7 +207,7 @@ Before and after deploying, verify the deployment status across your runtimes:
 - `categories/`: Dynamic markdown catalog per category.
 - `docs/`: Technical documentation and architecture records.
   - `docs/adr/`: Architecture Decision Records (ADRs) and Governance Strategy.
-  - [docs/FAQ.md](docs/FAQ.md): Frequently Asked Questions for skills, deployment, and `ppt-designer`.
+  - [docs/FAQ.md](docs/FAQ.md): Frequently Asked Questions for skills, deployment, `ppt-designer`, `bitwarden-cli`, and `pi-llama-cpp-catalog`.
 - `scripts/`:
   - `restore_skills.py`: Core restoration logic and governance sync for agent clients.
   - `catalog.py`: Skills catalog engine and status inspector.
@@ -225,12 +225,12 @@ Before and after deploying, verify the deployment status across your runtimes:
 
 ## Architecture Decisions (ADRs)
 
+- **[ADR-0021: `pi-llama-cpp-catalog` Dynamic Pi Harness Model Catalog Refresh for Single-Model & Router-Mode `llama.cpp`](docs/adr/0021-pi-llama-cpp-dynamic-catalog-refresh.md)** — Introduces the self-contained `pi-llama-cpp-catalog` skill prescribing a durable `~/.pi/agent/extensions/llama-cpp-catalog.ts` extension with single-model and router-mode auto-detection, `allowNetwork` offline safety, `/props` thinking-level mapping, and non-empty `apiKey: "none"` auth handling.
 - **[ADR-0020: `bitwarden-cli` Zero-Exposure Agent Secret Injection Architecture](docs/adr/0020-bitwarden-cli-zero-exposure-secret-injection.md)** — Introduces the self-contained `bitwarden-cli` skill using a RAM-backed `tmpfs` session handoff (`/run/user/$(id -u)/bw_session`, `chmod 600`), zero-echo runtime secret injection across isolated agent subshells, accidental-paste rotation guardrails, and `bws` least-privilege guidance.
 - **[ADR-0019: `ppt-designer` v4.1 Visual Craft — Gamma Editorial, SlidesPilot Pastel Studio, Kimi Morandi, Multi-Theme Mixing & Scotia Typography](docs/adr/0019-ppt-designer-v4-editorial-craft-multi-theme-and-scotia-typography.md)** — Expands `ppt-designer` to 25 native layouts, 14 themes, 9 templates, organic text-proportional sizing, aspect-safe hero banners, multi-theme per-slide mixing, `Scotia` corporate font override, and Kimi-inspired 5-second rule QA gating.
 - **[ADR-0018: `ppt-designer` Multi-Plane Presentation Engine, Subject-Aware Theming, and Inline Hyperlinked Footnotes](docs/adr/0018-ppt-designer-multi-plane-presentation-architecture.md)** — Introduces the self-contained `ppt-designer` skill with 11 themes, 14 native DrawingML layouts, 4 starter templates, OOXML `<a:hlink>` dark-mode contrast override, and compact per-slide hyperlinked footnotes.
-- **[ADR-0017: Export `PIP_CLIENT_CERT` mTLS Bundle and Secret Fallback Guard in `trusted-oss-github-setup` CI Template](docs/adr/0017-trusted-oss-ci-pip-mtls-client-cert-and-secret-fallback.md)** — Repositories onboarded with the `trusted-oss-github-setup` skill receive a reusable GitHub Actions step from `trusted-oss-github-setup/te...
 
-Browse the complete decision log (20 total ADRs) in [docs/adr/README.md](docs/adr/README.md).
+Browse the complete decision log (21 total ADRs) in [docs/adr/README.md](docs/adr/README.md).
 
 ## Contributing
 
@@ -400,7 +400,7 @@ flowchart TD
 
 ## 📚 Skill Catalog & Navigation
 
-This repository manages **499** modular AI skills across 12 primary domains.
+This repository manages **502** modular AI skills across 12 primary domains.
 
 ### Overview
 
@@ -409,7 +409,7 @@ This repository manages **499** modular AI skills across 12 primary domains.
 | [🎨 Design, Film & Video](#-design-film-video) | **29** | [Full Doc ↗](categories/design_film_video.md) |
 | [📄 Document & Media Processing](#-document-media-processing) | **8** | [Full Doc ↗](categories/document_media_processing.md) |
 | [📓 Notion Integration](#-notion-integration) | **4** | [Full Doc ↗](categories/notion_integration.md) |
-| [🤖 AI, RAG & LLM Engineering](#-ai-llm-engineering) | **5** | [Full Doc ↗](categories/ai_llm_engineering.md) |
+| [🤖 AI, RAG & LLM Engineering](#-ai-llm-engineering) | **6** | [Full Doc ↗](categories/ai_llm_engineering.md) |
 | [🗄️ Databases & Data Engineering](#-databases-data) | **2** | [Full Doc ↗](categories/databases_data.md) |
 | [🔒 Security, Compliance & Hardening](#-security-compliance) | **6** | [Full Doc ↗](categories/security_compliance.md) |
 | [☁️ DevOps, Cloud & Infrastructure](#-devops-cloud) | **4** | [Full Doc ↗](categories/devops_cloud.md) |
@@ -418,7 +418,7 @@ This repository manages **499** modular AI skills across 12 primary domains.
 | [📈 Business, Finance & Strategy](#-business-finance) | **1** | [Full Doc ↗](categories/business_finance.md) |
 | [🛠️ Development, Debugging & QA Workflows](#-development-testing) | **25** | [Full Doc ↗](categories/development_testing.md) |
 | [💬 Productivity, Research & Communication](#-productivity-comms) | **17** | [Full Doc ↗](categories/productivity_comms.md) |
-| [📦 Other User Skills](#-other-user-skills) | **21** | [Full Doc ↗](categories/other_user.md) |
+| [📦 Other User Skills](#-other-user-skills) | **23** | [Full Doc ↗](categories/other_user.md) |
 
 ---
 
@@ -438,9 +438,9 @@ This repository manages **499** modular AI skills across 12 primary domains.
 [`notion-intelligence-orchestrator`](notion-intelligence-orchestrator/SKILL.md) • [`notion-knowledge-capture`](notion-knowledge-capture/SKILL.md) • [`notion-meeting-intelligence`](notion-meeting-intelligence/SKILL.md) • [`notion-spec-to-implementation`](notion-spec-to-implementation/SKILL.md)
 
 ### 🤖 AI, RAG & LLM Engineering
-📁 *Full Documentation: [🤖 AI, RAG & LLM Engineering Document](categories/ai_llm_engineering.md) (5 skills)*
+📁 *Full Documentation: [🤖 AI, RAG & LLM Engineering Document](categories/ai_llm_engineering.md) (6 skills)*
 
-[`agent-md-refactor`](agent-md-refactor/SKILL.md) • [`gemini`](gemini/SKILL.md) • [`gepetto`](gepetto/SKILL.md) • [`jeffs-automated-build-deploy-agent`](jeffs-automated-build-deploy-agent/SKILL.md) • [`mlops-pipeline-orchestrator`](mlops-pipeline-orchestrator/SKILL.md)
+[`agent-md-refactor`](agent-md-refactor/SKILL.md) • [`gemini`](gemini/SKILL.md) • [`gepetto`](gepetto/SKILL.md) • [`jeffs-automated-build-deploy-agent`](jeffs-automated-build-deploy-agent/SKILL.md) • [`mlops-pipeline-orchestrator`](mlops-pipeline-orchestrator/SKILL.md) • [`pi-llama-cpp-catalog`](pi-llama-cpp-catalog/SKILL.md)
 
 ### 🗄️ Databases & Data Engineering
 📁 *Full Documentation: [🗄️ Databases & Data Engineering Document](categories/databases_data.md) (2 skills)*
@@ -483,7 +483,7 @@ This repository manages **499** modular AI skills across 12 primary domains.
 [`content-research-writer`](content-research-writer/SKILL.md) • [`daily-meeting-update`](daily-meeting-update/SKILL.md) • [`difficult-workplace-conversations`](difficult-workplace-conversations/SKILL.md) • [`domain-name-brainstormer`](domain-name-brainstormer/SKILL.md) • [`feedback-mastery`](feedback-mastery/SKILL.md) • [`file-organizer`](file-organizer/SKILL.md) • [`humanizer`](humanizer/SKILL.md) • [`internal-comms`](internal-comms/SKILL.md) • [`lead-research-assistant`](lead-research-assistant/SKILL.md) • [`lesson-learned`](lesson-learned/SKILL.md) • [`meeting-insights-analyzer`](meeting-insights-analyzer/SKILL.md) • [`naming-analyzer`](naming-analyzer/SKILL.md) • [`professional-communication`](professional-communication/SKILL.md) • [`raffle-winner-picker`](raffle-winner-picker/SKILL.md) • [`researcher`](researcher/SKILL.md) • [`session-handoff`](session-handoff/SKILL.md) • [`writing-clearly-and-concisely`](writing-clearly-and-concisely/SKILL.md)
 
 ### 📦 Other User Skills
-📁 *Full Documentation: [Other User Skills Document](categories/other_user.md) (21 skills)*
+📁 *Full Documentation: [Other User Skills Document](categories/other_user.md) (23 skills)*
 
-[`advisor`](advisor/SKILL.md) • [`bitwarden-cli`](bitwarden-cli/SKILL.md) • [`codex`](codex/SKILL.md) • [`command-creator`](command-creator/SKILL.md) • [`competitive-ads-extractor`](competitive-ads-extractor/SKILL.md) • [`crafting-effective-readmes`](crafting-effective-readmes/SKILL.md) • [`delegate`](delegate/SKILL.md) • [`jira`](jira/SKILL.md) • [`jsi-depend-manager`](jsi-depend-manager/SKILL.md) • [`mermaid-diagrams`](mermaid-diagrams/SKILL.md) • [`multimedia-production-orchestrator`](multimedia-production-orchestrator/SKILL.md) • [`nano-banana-pro`](nano-banana-pro/SKILL.md) • [`oracle`](oracle/SKILL.md) • [`parallax-landing-page`](parallax-landing-page/SKILL.md) • [`perplexity`](perplexity/SKILL.md) • [`pfsense-management`](pfsense-management/SKILL.md) • [`planner`](planner/SKILL.md) • [`plugin-forge`](plugin-forge/SKILL.md) • [`scout`](scout/SKILL.md) • [`ship-learn-next`](ship-learn-next/SKILL.md) • [`worker`](worker/SKILL.md)
+[`advisor`](advisor/SKILL.md) • [`bitwarden-cli`](bitwarden-cli/SKILL.md) • [`codex`](codex/SKILL.md) • [`command-creator`](command-creator/SKILL.md) • [`competitive-ads-extractor`](competitive-ads-extractor/SKILL.md) • [`crafting-effective-readmes`](crafting-effective-readmes/SKILL.md) • [`delegate`](delegate/SKILL.md) • [`finalize-and-ship`](finalize-and-ship/SKILL.md) • [`jira`](jira/SKILL.md) • [`jsi-build-verify`](jsi-build-verify/SKILL.md) • [`jsi-depend-manager`](jsi-depend-manager/SKILL.md) • [`mermaid-diagrams`](mermaid-diagrams/SKILL.md) • [`multimedia-production-orchestrator`](multimedia-production-orchestrator/SKILL.md) • [`nano-banana-pro`](nano-banana-pro/SKILL.md) • [`oracle`](oracle/SKILL.md) • [`parallax-landing-page`](parallax-landing-page/SKILL.md) • [`perplexity`](perplexity/SKILL.md) • [`pfsense-management`](pfsense-management/SKILL.md) • [`planner`](planner/SKILL.md) • [`plugin-forge`](plugin-forge/SKILL.md) • [`scout`](scout/SKILL.md) • [`ship-learn-next`](ship-learn-next/SKILL.md) • [`worker`](worker/SKILL.md)
 

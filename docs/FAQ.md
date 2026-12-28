@@ -52,6 +52,23 @@ Treat it as exposed in the conversation history: immediately run `bw lock` to in
 ### When should I use Bitwarden Secrets Manager (`bws`) instead of `bw`?
 Whenever you want least-privilege isolation. An unlocked `bw` session can access your full personal vault, whereas `bws` lets you scope a read-only Machine Account to a single project and specific secret IDs.
 
+## `pi-llama-cpp-catalog` Skill
+
+### Why does Pi's built-in `llama.cpp` provider throw `Server is not running in llama.cpp router mode`?
+Pi's built-in `llama.cpp` extension requires every entry returned by `GET /models` to include a `status.value` string (router mode via `llama serve` without `-m`/`--model`). Single-model `llama-server` instances omit `status`, causing the error. The `llama-cpp-catalog.ts` extension detects both modes automatically.
+
+### Why does a static `llama-cpp` provider in `models.json` stay stale after swapping GGUF models?
+Custom providers defined only in `~/.pi/agent/models.json` have no `refreshModels()` hook, so Pi never re-queries `/v1/models` when the server loads a different model. Moving discovery into `~/.pi/agent/extensions/llama-cpp-catalog.ts` enables automatic startup discovery and live `/model` / `pi update --models` refreshes while surviving `pi update`.
+
+### Why must `refreshModels(context)` check `context.allowNetwork`?
+Pi calls `refresh({ allowNetwork: false })` immediately after `pi.registerProvider()`. Returning `cachedModels` (or the `models.json` fallback) with zero network I/O when `!context.allowNetwork || context.signal.aborted` prevents unnecessary requests and keeps offline startup from wiping the catalog.
+
+### How does the extension prevent reasoning-effort template errors (e.g., Qwen4 rejecting `medium`)?
+It queries `GET /props?model=<id>&autoload=false` and inspects `chat_template_caps.reasoning_effort_levels`. Only reported levels (such as `low`, `high`, `xhigh`) are mapped as enabled in `thinkingLevelMap`, unsupported levels are explicitly set to `null`, and `compat` is configured with `thinkingFormat: "chat-template"` and `chatTemplateKwargs` (`enable_thinking` and `reasoning_effort`).
+
+### Why must `apiKey` be `"none"` instead of `""` for unauthenticated local `llama.cpp` servers?
+Pi treats an empty string `""` as a missing API key and rejects the model with an authentication error. Setting `"apiKey": "none"` satisfies Pi's auth check while the extension omits the `Authorization` header on outbound HTTP requests.
+
 ## Repository & Deployment
 
 ### How do I deploy newly added skills like `ppt-designer` to my local AI clients?
