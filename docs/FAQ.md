@@ -69,6 +69,25 @@ It queries `GET /props?model=<id>&autoload=false` and inspects `chat_template_ca
 ### Why must `apiKey` be `"none"` instead of `""` for unauthenticated local `llama.cpp` servers?
 Pi treats an empty string `""` as a missing API key and rejects the model with an authentication error. Setting `"apiKey": "none"` satisfies Pi's auth check while the extension omits the `Authorization` header on outbound HTTP requests.
 
+## Skill Frontmatter & YAML Parsing
+
+### Why does a skill fail to load with "Nested mappings are not allowed in compact mappings"?
+This is a YAML frontmatter parse error, almost always caused by an **unquoted `description:` value that contains a colon-space (`: `) sequence** — most commonly the `Keywords: ...` segment appended to skill descriptions. YAML treats `key: value` inside a plain scalar as a nested mapping and rejects it. **Fix:** wrap the entire description value in double quotes (when it contains no double quotes or backslashes), e.g. `description: "... Keywords: foo, bar."`. Affected skills fixed to date: `jsi-build-verify`, `jsi-depend-manager`, `ppt-designer` (root and `skills/` copies).
+
+### How can I verify all skill frontmatter parses before committing?
+Run a repo-wide scan that parses every `SKILL.md` frontmatter block with `yaml.safe_load`:
+```bash
+python3 - <<'EOF'
+import glob, yaml
+for p in glob.glob('**/SKILL.md', recursive=True):
+    txt = open(p).read()
+    if txt.startswith('---'):
+        try: yaml.safe_load(txt.split('---', 2)[1])
+        except Exception as e: print('BROKEN:', p, e)
+EOF
+```
+A clean run prints nothing. Note: when locating the `description:` line for scripted fixes, remember it is typically **line 3** (line 2 is `name:`), not line 2.
+
 ## Repository & Deployment
 
 ### How do I deploy newly added skills like `ppt-designer` to my local AI clients?

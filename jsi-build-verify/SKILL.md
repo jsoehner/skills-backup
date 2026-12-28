@@ -1,6 +1,6 @@
 ---
 name: jsi-build-verify
-description: End-to-end onboarding, secret verification, SHA-pinned workflow setup, and live execution of the JSI Build & Functional Verification GitHub Actions workflow (jsoehner/jsi-build-verify). Use when asked to run, onboard, upgrade, or troubleshoot Build and Functional Verification (verify.yml) on any non-forked GitHub repository, or to refresh a repo's README verification badge and docs/BUILD_VERIFICATION.md. Keywords: jsi-build-verify, verify.yml, build and functional verification, functional verification, BUILD_VERIFICATION.md, verification badge, commit_mode auto.
+description: "End-to-end onboarding, secret verification, SHA-pinned workflow setup, and live execution of the JSI Build & Functional Verification GitHub Actions workflow (jsoehner/jsi-build-verify). Use when asked to run, onboard, upgrade, or troubleshoot Build and Functional Verification (verify.yml) on any non-forked GitHub repository, or to refresh a repo's README verification badge and docs/BUILD_VERIFICATION.md. Keywords: jsi-build-verify, verify.yml, build and functional verification, functional verification, BUILD_VERIFICATION.md, verification badge, commit_mode auto."
 ---
 
 # JSI Build & Functional Verification Skill
