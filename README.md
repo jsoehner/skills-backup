@@ -400,7 +400,7 @@ flowchart TD
 
 ## 📚 Skill Catalog & Navigation
 
-This repository manages **502** modular AI skills across 12 primary domains.
+This repository manages **503** modular AI skills across 12 primary domains.
 
 ### Overview
 
@@ -412,7 +412,7 @@ This repository manages **502** modular AI skills across 12 primary domains.
 | [🤖 AI, RAG & LLM Engineering](#-ai-llm-engineering) | **6** | [Full Doc ↗](categories/ai_llm_engineering.md) |
 | [🗄️ Databases & Data Engineering](#-databases-data) | **2** | [Full Doc ↗](categories/databases_data.md) |
 | [🔒 Security, Compliance & Hardening](#-security-compliance) | **6** | [Full Doc ↗](categories/security_compliance.md) |
-| [☁️ DevOps, Cloud & Infrastructure](#-devops-cloud) | **4** | [Full Doc ↗](categories/devops_cloud.md) |
+| [☁️ DevOps, Cloud & Infrastructure](#-devops-cloud) | **5** | [Full Doc ↗](categories/devops_cloud.md) |
 | [🏗️ Architecture & Engineering Practices](#-software-architecture) | **10** | [Full Doc ↗](categories/software_architecture.md) |
 | [💻 Software Engineering & Frameworks](#-software-languages) | **8** | [Full Doc ↗](categories/software_languages.md) |
 | [📈 Business, Finance & Strategy](#-business-finance) | **1** | [Full Doc ↗](categories/business_finance.md) |
@@ -453,9 +453,9 @@ This repository manages **502** modular AI skills across 12 primary domains.
 [`anti-reversing-techniques`](anti-reversing-techniques/SKILL.md) • [`dependency-security-audit`](dependency-security-audit/SKILL.md) • [`security-agent-orchestrator`](security-agent-orchestrator/SKILL.md) • [`security-audit-orchestrator`](security-audit-orchestrator/SKILL.md) • [`security-governance-orchestrator`](security-governance-orchestrator/SKILL.md) • [`security-scan-scope-hygiene`](security-scan-scope-hygiene/SKILL.md)
 
 ### ☁️ DevOps, Cloud & Infrastructure
-📁 *Full Documentation: [☁️ DevOps, Cloud & Infrastructure Document](categories/devops_cloud.md) (4 skills)*
+📁 *Full Documentation: [☁️ DevOps, Cloud & Infrastructure Document](categories/devops_cloud.md) (5 skills)*
 
-[`datadog-cli`](datadog-cli/SKILL.md) • [`github-actions-node24`](github-actions-node24/SKILL.md) • [`incident-diagnostics-pipeline`](incident-diagnostics-pipeline/SKILL.md) • [`trusted-oss-github-setup`](trusted-oss-github-setup/SKILL.md)
+[`datadog-cli`](datadog-cli/SKILL.md) • [`github-actions-node24`](github-actions-node24/SKILL.md) • [`github-dependabot-fleet-manager`](github-dependabot-fleet-manager/SKILL.md) • [`incident-diagnostics-pipeline`](incident-diagnostics-pipeline/SKILL.md) • [`trusted-oss-github-setup`](trusted-oss-github-setup/SKILL.md)
 
 ### 🏗️ Architecture & Engineering Practices
 📁 *Full Documentation: [🏗️ Architecture & Engineering Practices Document](categories/software_architecture.md) (10 skills)*
