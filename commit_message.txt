@@ -1,4 +1,43 @@
-feat(config-skills): add pdf skill and resolve github-actions-node24 collision
+fix: remove nested skills/ duplicates and harden restore script discovery
 
-- Added `pdf` skill to `config-skills` to provide documentation and instructions.
-- Removed duplicate `github_actions_node24` from `config-skills` to resolve path collision with `github-actions-node24`.
+## Problem
+A nested `skills/<name>/` directory existed inside the repository, containing
+7 duplicate skill definitions:
+  - codebase-cleanup-deps-audit
+  - dependency-management-deps-audit
+  - github-actions-node24
+  - jsi-depend-manager
+  - ppt-designer
+  - sast-configuration
+  - sbom-cbom-generator
+
+When `restore_skills.py` ran, its recursive walk discovered these nested skills
+because the depth check `len(parts) > 2` allowed paths at depth 2 (i.e.,
+`skills/<name>/`) to pass through, causing collision warnings in the Pi
+harness:
+  ✗ ~/.pi/agent/skills/skills/<name>/SKILL.md (skipped)
+
+## Changes
+
+### Removed nested `skills/` directory
+Deleted `skills/<name>/` for all 7 duplicated skills, along with all
+accompanying resources, scripts, templates, and test fixtures.
+
+### Fixed `scripts/restore_skills.py` depth check (line 114)
+Before:
+    if ("skills" in parts or "config-skills" in parts) and len(parts) > 2:
+After:
+    if "skills" in parts or "config-skills" in parts:
+
+The old check only blocked paths with depth > 2. The new check blocks any
+path containing `skills/` or `config-skills/` at **any depth**, including
+depth 2 (`skills/<name>/`).
+
+### Updated CHANGELOG.md
+Added `### Fixed` section under `[Unreleased]` documenting this cleanup.
+
+## Impact
+- Future `setup.ps1` / `setup.sh` restore runs will no longer produce nested
+  `~/.pi/agent/skills/skills/` collisions.
+- Flat directory structure is preserved per the Skills Flat Directory Structure
+  Decision (`chroma:skills_flat_directory_structure_decision`).

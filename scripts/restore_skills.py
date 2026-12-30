@@ -111,7 +111,7 @@ def discover_candidate_skills(source_root: str):
         dirs[:] = sorted(d for d in dirs if d not in IGNORED_DIR_NAMES and not d.startswith("."))
         rel = os.path.relpath(root, source_root)
         parts = rel.split(os.sep)
-        if ("skills" in parts or "config-skills" in parts) and len(parts) > 2:
+        if "skills" in parts or "config-skills" in parts:
             dirs[:] = []
             continue
         if "SKILL.md" in files and rel != ".":

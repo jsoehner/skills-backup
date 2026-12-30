@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+### Fixed
+- **Nested `skills/` Directory Duplicate Cleanup**: Removed nested `skills/<name>/` directory structure that caused restore-script collisions. Fixed `scripts/restore_skills.py` depth check (line 114) from `len(parts) > 2` to unbounded `if "skills" in parts or "config-skills" in parts:`, preventing all paths containing `skills/` or `config-skills/` from being discovered during recursive walk.
 ### Added
 - **Backup & Restore CLI Enhancements (`setup.sh`, `setup.ps1`, `sync.py`, `restore_skills.py`)**: Added `-b` / `--backup` / `--save` (PowerShell: `-Backup` / `-Save`) actions to `setup.sh` and `setup.ps1` to back up local client skills into the repository, `--dry-run` (`-DryRun`) preview mode across backup and restore scripts, `--clean` (`-Clean`) destination cleanup on restore, and full `hermes` client parity across all setup, sync, restore, and catalog utilities.
 - **Backup & Restore Unit Test Suite**: Added `tests/test_backup_restore.py` verifying strict skill name validation, subpath containment, root-over-`config-skills` precedence, `--dry-run` and `--clean` behavior, new client-only skill backups, and portable `opencode`/`hermes` path resolution.
