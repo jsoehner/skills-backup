@@ -69,6 +69,20 @@ It queries `GET /props?model=<id>&autoload=false` and inspects `chat_template_ca
 ### Why must `apiKey` be `"none"` instead of `""` for unauthenticated local `llama.cpp` servers?
 Pi treats an empty string `""` as a missing API key and rejects the model with an authentication error. Setting `"apiKey": "none"` satisfies Pi's auth check while the extension omits the `Authorization` header on outbound HTTP requests.
 
+## `narrated-slide-video` Skill
+
+### Why does `edge-tts` fail with HTTP `403 Invalid response status`?
+Older `edge-tts` releases (such as `7.2.7`) send an outdated `Sec-MS-GEC-Version` header to Microsoft's WebSocket endpoint. Upgrade to the latest release (`python -m pip install --upgrade edge-tts`, verified on `7.4.3`) and run a 1-second CLI smoke test before starting a multi-slide batch.
+
+### How do I prevent losing progress when `edge-tts` drops with `close code 1006`?
+Long multi-slide decks can trigger transient `1006` disconnects or rate limiting. Cache both `audio_XX_raw.mp3` and `boundaries_XX.json` per slide immediately after synthesis, retry with exponential backoff (`3, 6, 12, 20, 30, 45` seconds), and add a `1.5s` pause between slides so interrupted runs resume without re-synthesizing completed slides.
+
+### How can I fix spoken pronunciation (e.g., `"KRIs"` as `"kay-R-eyes"`) without corrupting `.vtt` subtitles?
+Separate speech normalization from caption formatting: `to_tts_text()` converts acronyms into phonetic strings before calling `edge-tts` (asserting zero unconverted tokens remain), and `to_display_caption()` reverse-maps `SentenceBoundary` cue text back to clean written tokens (`KRIs`, `KRI-01`, `49-KRI`) while asserting zero phonetic strings leak into `.vtt` or HTML `TIMELINE`.
+
+### How does the pipeline prevent A/V and caption drift across 30+ minute slide videos?
+Render all intermediate files in a local `C:\` scratch folder (never directly over SMB), pad each slide with `0.45s` leading silence and `1.25s` trailing silence (`48 kHz` stereo WAV) for clean HTML auto-pause boundaries, and probe each encoded `seg_XX.mp4` duration with `ffprobe` (rather than the WAV) to accumulate exact `start`/`end` timestamps.
+
 ## Skill Frontmatter & YAML Parsing
 
 ### Why does a skill fail to load with "Nested mappings are not allowed in compact mappings"?

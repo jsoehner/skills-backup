@@ -28,6 +28,7 @@ This directory contains the Architecture Decision Records (ADRs) for the project
 | [0020](0020-bitwarden-cli-zero-exposure-secret-injection.md) | `bitwarden-cli` Zero-Exposure Agent Secret Injection Architecture | Accepted | 2026-12-19 |
 | [0021](0021-pi-llama-cpp-dynamic-catalog-refresh.md) | `pi-llama-cpp-catalog` Dynamic Pi Harness Model Catalog Refresh for Single-Model & Router-Mode llama.cpp | Accepted | 2026-12-28 |
 | [0022](0022-agent-secrets-management-runtime-injection-skill.md) | `agent-secrets-management` Zero-Exposure Runtime Secrets Skill | Accepted | 2026-12-30 |
+| [0023](0023-narrated-slide-video-pipeline-and-skill-sync.md) | `narrated-slide-video` Pipeline and Cross-Client Skill Synchronization | Accepted | 2026-12-31 |
 
 ## Lifecycle
 - **Proposed**: The decision is being discussed.

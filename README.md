@@ -400,37 +400,37 @@ flowchart TD
 
 ## 📚 Skill Catalog & Navigation
 
-This repository manages **504** modular AI skills across 12 primary domains.
+This repository manages **519** modular AI skills across 12 primary domains.
 
 ### Overview
 
 | Category | Skills | Quick Link |
 |---|---|---|
-| [🎨 Design, Film & Video](#-design-film-video) | **29** | [Full Doc ↗](categories/design_film_video.md) |
-| [📄 Document & Media Processing](#-document-media-processing) | **8** | [Full Doc ↗](categories/document_media_processing.md) |
+| [🎨 Design, Film & Video](#-design-film-video) | **30** | [Full Doc ↗](categories/design_film_video.md) |
+| [📄 Document & Media Processing](#-document-media-processing) | **9** | [Full Doc ↗](categories/document_media_processing.md) |
 | [📓 Notion Integration](#-notion-integration) | **4** | [Full Doc ↗](categories/notion_integration.md) |
 | [🤖 AI, RAG & LLM Engineering](#-ai-llm-engineering) | **6** | [Full Doc ↗](categories/ai_llm_engineering.md) |
 | [🗄️ Databases & Data Engineering](#-databases-data) | **2** | [Full Doc ↗](categories/databases_data.md) |
-| [🔒 Security, Compliance & Hardening](#-security-compliance) | **7** | [Full Doc ↗](categories/security_compliance.md) |
-| [☁️ DevOps, Cloud & Infrastructure](#-devops-cloud) | **5** | [Full Doc ↗](categories/devops_cloud.md) |
-| [🏗️ Architecture & Engineering Practices](#-software-architecture) | **10** | [Full Doc ↗](categories/software_architecture.md) |
+| [🔒 Security, Compliance & Hardening](#-security-compliance) | **10** | [Full Doc ↗](categories/security_compliance.md) |
+| [☁️ DevOps, Cloud & Infrastructure](#-devops-cloud) | **6** | [Full Doc ↗](categories/devops_cloud.md) |
+| [🏗️ Architecture & Engineering Practices](#-software-architecture) | **12** | [Full Doc ↗](categories/software_architecture.md) |
 | [💻 Software Engineering & Frameworks](#-software-languages) | **8** | [Full Doc ↗](categories/software_languages.md) |
 | [📈 Business, Finance & Strategy](#-business-finance) | **1** | [Full Doc ↗](categories/business_finance.md) |
-| [🛠️ Development, Debugging & QA Workflows](#-development-testing) | **25** | [Full Doc ↗](categories/development_testing.md) |
+| [🛠️ Development, Debugging & QA Workflows](#-development-testing) | **29** | [Full Doc ↗](categories/development_testing.md) |
 | [💬 Productivity, Research & Communication](#-productivity-comms) | **17** | [Full Doc ↗](categories/productivity_comms.md) |
-| [📦 Other User Skills](#-other-user-skills) | **23** | [Full Doc ↗](categories/other_user.md) |
+| [📦 Other User Skills](#-other-user-skills) | **25** | [Full Doc ↗](categories/other_user.md) |
 
 ---
 
 ### 🎨 Design, Film & Video
-📁 *Full Documentation: [🎨 Design, Film & Video Document](categories/design_film_video.md) (29 skills)*
+📁 *Full Documentation: [🎨 Design, Film & Video Document](categories/design_film_video.md) (30 skills)*
 
-[`algorithmic-art`](algorithmic-art/SKILL.md) • [`artifacts-builder`](artifacts-builder/SKILL.md) • [`brand-guidelines`](brand-guidelines/SKILL.md) • [`canvas-design`](canvas-design/SKILL.md) • [`design-system-starter`](design-system-starter/SKILL.md) • [`director`](director/SKILL.md) • [`draw-io`](draw-io/SKILL.md) • [`excalidraw`](excalidraw/SKILL.md) • [`hyperframes`](hyperframes/SKILL.md) • [`hyperframes-cli`](hyperframes-cli/SKILL.md) • [`hyperframes-registry`](hyperframes-registry/SKILL.md) • [`image-enhancer`](image-enhancer/SKILL.md) • [`marp-slide`](marp-slide/SKILL.md) • [`meme-factory`](meme-factory/SKILL.md) • [`ppt-designer`](ppt-designer/SKILL.md) • [`slack-gif-creator`](slack-gif-creator/SKILL.md) • [`startup-business-pipeline`](startup-business-pipeline/SKILL.md) • [`startup-strategy-orchestrator`](startup-strategy-orchestrator/SKILL.md) • [`theme-factory`](theme-factory/SKILL.md) • [`video-brand-pipeline-orchestrator`](video-brand-pipeline-orchestrator/SKILL.md) • [`video-content-orchestrator`](video-content-orchestrator/SKILL.md) • [`video-downloader`](video-downloader/SKILL.md) • [`video-edit`](video-edit/SKILL.md) • [`video-to-landing-page`](video-to-landing-page/SKILL.md) • [`yuv-brand-orchestrator`](yuv-brand-orchestrator/SKILL.md) • [`yuv-decks`](yuv-decks/SKILL.md) • [`yuv-design-system`](yuv-design-system/SKILL.md) • [`yuv-pilot`](yuv-pilot/SKILL.md) • [`yuv-viral-video`](yuv-viral-video/SKILL.md)
+[`algorithmic-art`](algorithmic-art/SKILL.md) • [`artifacts-builder`](artifacts-builder/SKILL.md) • [`brand-guidelines`](brand-guidelines/SKILL.md) • [`canvas-design`](canvas-design/SKILL.md) • [`design-system-starter`](design-system-starter/SKILL.md) • [`director`](director/SKILL.md) • [`draw-io`](draw-io/SKILL.md) • [`excalidraw`](excalidraw/SKILL.md) • [`hyperframes`](hyperframes/SKILL.md) • [`hyperframes-cli`](hyperframes-cli/SKILL.md) • [`hyperframes-registry`](hyperframes-registry/SKILL.md) • [`image-enhancer`](image-enhancer/SKILL.md) • [`marp-slide`](marp-slide/SKILL.md) • [`meme-factory`](meme-factory/SKILL.md) • [`narrated-slide-video`](narrated-slide-video/SKILL.md) • [`ppt-designer`](ppt-designer/SKILL.md) • [`slack-gif-creator`](slack-gif-creator/SKILL.md) • [`startup-business-pipeline`](startup-business-pipeline/SKILL.md) • [`startup-strategy-orchestrator`](startup-strategy-orchestrator/SKILL.md) • [`theme-factory`](theme-factory/SKILL.md) • [`video-brand-pipeline-orchestrator`](video-brand-pipeline-orchestrator/SKILL.md) • [`video-content-orchestrator`](video-content-orchestrator/SKILL.md) • [`video-downloader`](video-downloader/SKILL.md) • [`video-edit`](video-edit/SKILL.md) • [`video-to-landing-page`](video-to-landing-page/SKILL.md) • [`yuv-brand-orchestrator`](yuv-brand-orchestrator/SKILL.md) • [`yuv-decks`](yuv-decks/SKILL.md) • [`yuv-design-system`](yuv-design-system/SKILL.md) • [`yuv-pilot`](yuv-pilot/SKILL.md) • [`yuv-viral-video`](yuv-viral-video/SKILL.md)
 
 ### 📄 Document & Media Processing
-📁 *Full Documentation: [📄 Document & Media Processing Document](categories/document_media_processing.md) (8 skills)*
+📁 *Full Documentation: [📄 Document & Media Processing Document](categories/document_media_processing.md) (9 skills)*
 
-[`docx`](docx/SKILL.md) • [`invoice-organizer`](invoice-organizer/SKILL.md) • [`notion-research-documentation`](notion-research-documentation/SKILL.md) • [`pdf`](pdf/SKILL.md) • [`pptx`](pptx/SKILL.md) • [`resemble-detect`](resemble-detect/SKILL.md) • [`web-to-markdown`](web-to-markdown/SKILL.md) • [`xlsx`](xlsx/SKILL.md)
+[`docx`](docx/SKILL.md) • [`invoice-organizer`](invoice-organizer/SKILL.md) • [`notion-research-documentation`](notion-research-documentation/SKILL.md) • [`pdf`](pdf/SKILL.md) • [`pi-pdf`](pi-pdf/SKILL.md) • [`pptx`](pptx/SKILL.md) • [`resemble-detect`](resemble-detect/SKILL.md) • [`web-to-markdown`](web-to-markdown/SKILL.md) • [`xlsx`](xlsx/SKILL.md)
 
 ### 📓 Notion Integration
 📁 *Full Documentation: [📓 Notion Integration Document](categories/notion_integration.md) (4 skills)*
@@ -448,19 +448,19 @@ This repository manages **504** modular AI skills across 12 primary domains.
 [`data-platform-orchestrator`](data-platform-orchestrator/SKILL.md) • [`database-schema-designer`](database-schema-designer/SKILL.md)
 
 ### 🔒 Security, Compliance & Hardening
-📁 *Full Documentation: [🔒 Security, Compliance & Hardening Document](categories/security_compliance.md) (7 skills)*
+📁 *Full Documentation: [🔒 Security, Compliance & Hardening Document](categories/security_compliance.md) (10 skills)*
 
-[`agent-secrets-management`](agent-secrets-management/SKILL.md) • [`anti-reversing-techniques`](anti-reversing-techniques/SKILL.md) • [`dependency-security-audit`](dependency-security-audit/SKILL.md) • [`security-agent-orchestrator`](security-agent-orchestrator/SKILL.md) • [`security-audit-orchestrator`](security-audit-orchestrator/SKILL.md) • [`security-governance-orchestrator`](security-governance-orchestrator/SKILL.md) • [`security-scan-scope-hygiene`](security-scan-scope-hygiene/SKILL.md)
+[`agent-secrets-management`](agent-secrets-management/SKILL.md) • [`anti-reversing-techniques`](anti-reversing-techniques/SKILL.md) • [`dependency-security-audit`](dependency-security-audit/SKILL.md) • [`sast-configuration`](sast-configuration/SKILL.md) • [`sbom-cbom-generator`](sbom-cbom-generator/SKILL.md) • [`security-agent-orchestrator`](security-agent-orchestrator/SKILL.md) • [`security-audit-orchestrator`](security-audit-orchestrator/SKILL.md) • [`security-governance-orchestrator`](security-governance-orchestrator/SKILL.md) • [`security-pipeline-orchestrator`](security-pipeline-orchestrator/SKILL.md) • [`security-scan-scope-hygiene`](security-scan-scope-hygiene/SKILL.md)
 
 ### ☁️ DevOps, Cloud & Infrastructure
-📁 *Full Documentation: [☁️ DevOps, Cloud & Infrastructure Document](categories/devops_cloud.md) (5 skills)*
+📁 *Full Documentation: [☁️ DevOps, Cloud & Infrastructure Document](categories/devops_cloud.md) (6 skills)*
 
 [`datadog-cli`](datadog-cli/SKILL.md) • [`github-actions-node24`](github-actions-node24/SKILL.md) • [`github-dependabot-fleet-manager`](github-dependabot-fleet-manager/SKILL.md) • [`incident-diagnostics-pipeline`](incident-diagnostics-pipeline/SKILL.md) • [`trusted-oss-github-setup`](trusted-oss-github-setup/SKILL.md)
 
 ### 🏗️ Architecture & Engineering Practices
-📁 *Full Documentation: [🏗️ Architecture & Engineering Practices Document](categories/software_architecture.md) (10 skills)*
+📁 *Full Documentation: [🏗️ Architecture & Engineering Practices Document](categories/software_architecture.md) (12 skills)*
 
-[`adr-governance-orchestrator`](adr-governance-orchestrator/SKILL.md) • [`architecture-governance-orchestrator`](architecture-governance-orchestrator/SKILL.md) • [`c4-architecture`](c4-architecture/SKILL.md) • [`c4-modeling-pipeline`](c4-modeling-pipeline/SKILL.md) • [`content-governance-orchestrator`](content-governance-orchestrator/SKILL.md) • [`feature-delivery-pipeline`](feature-delivery-pipeline/SKILL.md) • [`frontend-to-backend-requirements`](frontend-to-backend-requirements/SKILL.md) • [`game-changing-features`](game-changing-features/SKILL.md) • [`repo-governance-orchestrator`](repo-governance-orchestrator/SKILL.md) • [`requirements-clarity`](requirements-clarity/SKILL.md)
+[`adr-governance-orchestrator`](adr-governance-orchestrator/SKILL.md) • [`architecture-governance-orchestrator`](architecture-governance-orchestrator/SKILL.md) • [`c4-architecture`](c4-architecture/SKILL.md) • [`c4-modeling-pipeline`](c4-modeling-pipeline/SKILL.md) • [`content-governance-orchestrator`](content-governance-orchestrator/SKILL.md) • [`feature-delivery-pipeline`](feature-delivery-pipeline/SKILL.md) • [`frontend-to-backend-requirements`](frontend-to-backend-requirements/SKILL.md) • [`game-changing-features`](game-changing-features/SKILL.md) • [`repo-governance-automation`](repo-governance-automation/SKILL.md) • [`repo-governance-orchestrator`](repo-governance-orchestrator/SKILL.md) • [`requirements-clarity`](requirements-clarity/SKILL.md) • [`supply-chain-governance-orchestrator`](supply-chain-governance-orchestrator/SKILL.md)
 
 ### 💻 Software Engineering & Frameworks
 📁 *Full Documentation: [💻 Software Engineering & Frameworks Document](categories/software_languages.md) (8 skills)*
@@ -473,9 +473,9 @@ This repository manages **504** modular AI skills across 12 primary domains.
 [`seo-content-pipeline`](seo-content-pipeline/SKILL.md)
 
 ### 🛠️ Development, Debugging & QA Workflows
-📁 *Full Documentation: [🛠️ Development, Debugging & QA Workflows Document](categories/development_testing.md) (25 skills)*
+📁 *Full Documentation: [🛠️ Development, Debugging & QA Workflows Document](categories/development_testing.md) (29 skills)*
 
-[`adr-authoring`](adr-authoring/SKILL.md) • [`adr-discovery`](adr-discovery/SKILL.md) • [`adr-gatekeeper`](adr-gatekeeper/SKILL.md) • [`adr-lifecycle-management`](adr-lifecycle-management/SKILL.md) • [`changelog-generator`](changelog-generator/SKILL.md) • [`commit-work`](commit-work/SKILL.md) • [`conductor-pipeline-orchestrator`](conductor-pipeline-orchestrator/SKILL.md) • [`context-builder`](context-builder/SKILL.md) • [`custom-code-reviewer`](custom-code-reviewer/SKILL.md) • [`dependency-lifecycle-orchestrator`](dependency-lifecycle-orchestrator/SKILL.md) • [`dependency-release-pipeline`](dependency-release-pipeline/SKILL.md) • [`dependency-updater`](dependency-updater/SKILL.md) • [`elite-code-reviewer`](elite-code-reviewer/SKILL.md) • [`error-diagnostics-orchestrator`](error-diagnostics-orchestrator/SKILL.md) • [`install-adr-gatekeeper`](install-adr-gatekeeper/SKILL.md) • [`mcp-builder`](mcp-builder/SKILL.md) • [`memory-capture`](memory-capture/SKILL.md) • [`performance-optimization-orchestrator`](performance-optimization-orchestrator/SKILL.md) • [`qa-test-planner`](qa-test-planner/SKILL.md) • [`reducing-entropy`](reducing-entropy/SKILL.md) • [`reviewer`](reviewer/SKILL.md) • [`skill-creator`](skill-creator/SKILL.md) • [`skill-judge`](skill-judge/SKILL.md) • [`tdd-pipeline-orchestrator`](tdd-pipeline-orchestrator/SKILL.md) • [`template-skill`](template-skill/SKILL.md)
+[`adr-authoring`](adr-authoring/SKILL.md) • [`adr-discovery`](adr-discovery/SKILL.md) • [`adr-gatekeeper`](adr-gatekeeper/SKILL.md) • [`adr-lifecycle-management`](adr-lifecycle-management/SKILL.md) • [`changelog-generator`](changelog-generator/SKILL.md) • [`codebase-cleanup-deps-audit`](codebase-cleanup-deps-audit/SKILL.md) • [`commit-work`](commit-work/SKILL.md) • [`conductor-pipeline-orchestrator`](conductor-pipeline-orchestrator/SKILL.md) • [`context-builder`](context-builder/SKILL.md) • [`custom-code-reviewer`](custom-code-reviewer/SKILL.md) • [`dependency-lifecycle-orchestrator`](dependency-lifecycle-orchestrator/SKILL.md) • [`dependency-management-deps-audit`](dependency-management-deps-audit/SKILL.md) • [`dependency-release-pipeline`](dependency-release-pipeline/SKILL.md) • [`dependency-updater`](dependency-updater/SKILL.md) • [`elite-code-reviewer`](elite-code-reviewer/SKILL.md) • [`error-diagnostics-orchestrator`](error-diagnostics-orchestrator/SKILL.md) • [`expert-code-reviewer`](expert-code-reviewer/SKILL.md) • [`install-adr-gatekeeper`](install-adr-gatekeeper/SKILL.md) • [`mcp-builder`](mcp-builder/SKILL.md) • [`memory-capture`](memory-capture/SKILL.md) • [`performance-optimization-orchestrator`](performance-optimization-orchestrator/SKILL.md) • [`pi-code-reviewer`](pi-code-reviewer/SKILL.md) • [`qa-test-planner`](qa-test-planner/SKILL.md) • [`reducing-entropy`](reducing-entropy/SKILL.md) • [`reviewer`](reviewer/SKILL.md) • [`skill-creator`](skill-creator/SKILL.md) • [`skill-judge`](skill-judge/SKILL.md) • [`tdd-pipeline-orchestrator`](tdd-pipeline-orchestrator/SKILL.md) • [`template-skill`](template-skill/SKILL.md)
 
 ### 💬 Productivity, Research & Communication
 📁 *Full Documentation: [💬 Productivity, Research & Communication Document](categories/productivity_comms.md) (17 skills)*
@@ -483,7 +483,7 @@ This repository manages **504** modular AI skills across 12 primary domains.
 [`content-research-writer`](content-research-writer/SKILL.md) • [`daily-meeting-update`](daily-meeting-update/SKILL.md) • [`difficult-workplace-conversations`](difficult-workplace-conversations/SKILL.md) • [`domain-name-brainstormer`](domain-name-brainstormer/SKILL.md) • [`feedback-mastery`](feedback-mastery/SKILL.md) • [`file-organizer`](file-organizer/SKILL.md) • [`humanizer`](humanizer/SKILL.md) • [`internal-comms`](internal-comms/SKILL.md) • [`lead-research-assistant`](lead-research-assistant/SKILL.md) • [`lesson-learned`](lesson-learned/SKILL.md) • [`meeting-insights-analyzer`](meeting-insights-analyzer/SKILL.md) • [`naming-analyzer`](naming-analyzer/SKILL.md) • [`professional-communication`](professional-communication/SKILL.md) • [`raffle-winner-picker`](raffle-winner-picker/SKILL.md) • [`researcher`](researcher/SKILL.md) • [`session-handoff`](session-handoff/SKILL.md) • [`writing-clearly-and-concisely`](writing-clearly-and-concisely/SKILL.md)
 
 ### 📦 Other User Skills
-📁 *Full Documentation: [Other User Skills Document](categories/other_user.md) (23 skills)*
+📁 *Full Documentation: [Other User Skills Document](categories/other_user.md) (25 skills)*
 
-[`advisor`](advisor/SKILL.md) • [`bitwarden-cli`](bitwarden-cli/SKILL.md) • [`codex`](codex/SKILL.md) • [`command-creator`](command-creator/SKILL.md) • [`competitive-ads-extractor`](competitive-ads-extractor/SKILL.md) • [`crafting-effective-readmes`](crafting-effective-readmes/SKILL.md) • [`delegate`](delegate/SKILL.md) • [`finalize-and-ship`](finalize-and-ship/SKILL.md) • [`jira`](jira/SKILL.md) • [`jsi-build-verify`](jsi-build-verify/SKILL.md) • [`jsi-depend-manager`](jsi-depend-manager/SKILL.md) • [`mermaid-diagrams`](mermaid-diagrams/SKILL.md) • [`multimedia-production-orchestrator`](multimedia-production-orchestrator/SKILL.md) • [`nano-banana-pro`](nano-banana-pro/SKILL.md) • [`oracle`](oracle/SKILL.md) • [`parallax-landing-page`](parallax-landing-page/SKILL.md) • [`perplexity`](perplexity/SKILL.md) • [`pfsense-management`](pfsense-management/SKILL.md) • [`planner`](planner/SKILL.md) • [`plugin-forge`](plugin-forge/SKILL.md) • [`scout`](scout/SKILL.md) • [`ship-learn-next`](ship-learn-next/SKILL.md) • [`worker`](worker/SKILL.md)
+[`advisor`](advisor/SKILL.md) • [`bitwarden-cli`](bitwarden-cli/SKILL.md) • [`codex`](codex/SKILL.md) • [`command-creator`](command-creator/SKILL.md) • [`competitive-ads-extractor`](competitive-ads-extractor/SKILL.md) • [`crafting-effective-readmes`](crafting-effective-readmes/SKILL.md) • [`custom-toolbox`](custom-toolbox/SKILL.md) • [`delegate`](delegate/SKILL.md) • [`finalize-and-ship`](finalize-and-ship/SKILL.md) • [`jira`](jira/SKILL.md) • [`jsi-build-verify`](jsi-build-verify/SKILL.md) • [`jsi-depend-manager`](jsi-depend-manager/SKILL.md) • [`mermaid-diagrams`](mermaid-diagrams/SKILL.md) • [`multimedia-production-orchestrator`](multimedia-production-orchestrator/SKILL.md) • [`nano-banana-pro`](nano-banana-pro/SKILL.md) • [`oracle`](oracle/SKILL.md) • [`parallax-landing-page`](parallax-landing-page/SKILL.md) • [`perplexity`](perplexity/SKILL.md) • [`pfsense-management`](pfsense-management/SKILL.md) • [`planner`](planner/SKILL.md) • [`plugin-forge`](plugin-forge/SKILL.md) • [`scout`](scout/SKILL.md) • [`ship-learn-next`](ship-learn-next/SKILL.md) • [`vvaharness-local-scan`](vvaharness-local-scan/SKILL.md) • [`worker`](worker/SKILL.md)
 
