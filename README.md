@@ -225,12 +225,13 @@ Before and after deploying, verify the deployment status across your runtimes:
 
 ## Architecture Decisions (ADRs)
 
+- **[ADR-0023: `narrated-slide-video` Pipeline and Cross-Client Skill Synchronization](docs/adr/0023-narrated-slide-video-pipeline-and-skill-sync.md)** — Introduces the `narrated-slide-video` pipeline for converting Markdown slides into narrated 1080p MP4 videos with embedded WebVTT subtitles, using `edge-tts` for TTS synthesis and `ffmpeg` for rendering, with cross-client skill synchronization support.
+- **[ADR-0022: `agent-secrets-management` Zero-Exposure Runtime Secrets Skill](docs/adr/0022-agent-secrets-management-runtime-injection-skill.md)** — Introduces the self-contained `agent-secrets-management` skill prescribing zero-exposure runtime secret injection via RAM-backed session files (Bitwarden `bw_session`, 1Password op, HashiCorp Vault), with zero-echo injection across isolated subshells and accidental-paste rotation guardrails.
 - **[ADR-0021: `pi-llama-cpp-catalog` Dynamic Pi Harness Model Catalog Refresh for Single-Model & Router-Mode `llama.cpp`](docs/adr/0021-pi-llama-cpp-dynamic-catalog-refresh.md)** — Introduces the self-contained `pi-llama-cpp-catalog` skill prescribing a durable `~/.pi/agent/extensions/llama-cpp-catalog.ts` extension with single-model and router-mode auto-detection, `allowNetwork` offline safety, `/props` thinking-level mapping, and non-empty `apiKey: "none"` auth handling.
 - **[ADR-0020: `bitwarden-cli` Zero-Exposure Agent Secret Injection Architecture](docs/adr/0020-bitwarden-cli-zero-exposure-secret-injection.md)** — Introduces the self-contained `bitwarden-cli` skill using a RAM-backed `tmpfs` session handoff (`/run/user/$(id -u)/bw_session`, `chmod 600`), zero-echo runtime secret injection across isolated agent subshells, accidental-paste rotation guardrails, and `bws` least-privilege guidance.
-- **[ADR-0019: `ppt-designer` v4.1 Visual Craft — Gamma Editorial, SlidesPilot Pastel Studio, Kimi Morandi, Multi-Theme Mixing & Scotia Typography](docs/adr/0019-ppt-designer-v4-editorial-craft-multi-theme-and-scotia-typography.md)** — Expands `ppt-designer` to 25 native layouts, 14 themes, 9 templates, organic text-proportional sizing, aspect-safe hero banners, multi-theme per-slide mixing, `Scotia` corporate font override, and Kimi-inspired 5-second rule QA gating.
-- **[ADR-0018: `ppt-designer` Multi-Plane Presentation Engine, Subject-Aware Theming, and Inline Hyperlinked Footnotes](docs/adr/0018-ppt-designer-multi-plane-presentation-architecture.md)** — Introduces the self-contained `ppt-designer` skill with 11 themes, 14 native DrawingML layouts, 4 starter templates, OOXML `<a:hlink>` dark-mode contrast override, and compact per-slide hyperlinked footnotes.
 
-Browse the complete decision log (21 total ADRs) in [docs/adr/README.md](docs/adr/README.md).
+Browse the complete decision log (23 total ADRs) in [docs/adr/README.md](docs/adr/README.md).
+
 
 ## Contributing
 
