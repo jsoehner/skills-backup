@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "loops": [
+    {
+      "lane": "finalize-and-ship",
+      "runTag": "run-20261230-215616",
+      "mode": "dev",
+      "status": "completed",
+      "startedAt": "2026-12-30T21:56:16.038Z",
+      "stateDir": ".multiloop/active/finalize-and-ship/run-20261230-215616",
+      "verifyCommand": "python3 -m py_compile scripts/restore_skills.py",
+      "metric": "final_state"
+    }
+  ]
+}
